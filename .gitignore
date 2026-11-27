@@ -1,0 +1,6 @@
+webapp/.venv/
+webapp/.env
+webapp/data/
+webapp/frontend/node_modules/
+webapp/frontend/dist/
+__pycache__/

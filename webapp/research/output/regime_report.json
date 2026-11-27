@@ -1,0 +1,458 @@
+{
+  "all_signals": {
+    "avg_R": -0.2933,
+    "max_drawdown_R": 2944.5,
+    "n": 9797,
+    "profit_factor": 0.55,
+    "total_R": -2873.3,
+    "win_pct": 32.9
+  },
+  "breakout_flag_by_regime": {
+    "DOWN": {
+      "avg_R": -0.3019,
+      "ci95": [
+        -0.5072,
+        -0.0046
+      ],
+      "days": 19,
+      "first_half_avg_R": -0.3681,
+      "max_drawdown_R": 548.9,
+      "n": 1749,
+      "profit_factor": 0.54,
+      "second_half_avg_R": -0.2872,
+      "total_R": -528.0,
+      "win_pct": 32.4
+    },
+    "NONE": {
+      "avg_R": -0.3048,
+      "ci95": [
+        -0.3965,
+        -0.213
+      ],
+      "days": 166,
+      "first_half_avg_R": -0.2551,
+      "max_drawdown_R": 2277.0,
+      "n": 7354,
+      "profit_factor": 0.53,
+      "second_half_avg_R": -0.3648,
+      "total_R": -2241.4,
+      "win_pct": 32.6
+    },
+    "UP": {
+      "avg_R": -0.1497,
+      "ci95": [
+        -0.382,
+        0.1268
+      ],
+      "days": 15,
+      "first_half_avg_R": -0.1686,
+      "max_drawdown_R": 179.7,
+      "n": 694,
+      "profit_factor": 0.74,
+      "second_half_avg_R": -0.0987,
+      "total_R": -103.9,
+      "win_pct": 36.6
+    }
+  },
+  "by_regime": {
+    "structure": {
+      "RANGE": {
+        "avg_R": -0.2685,
+        "ci95": [
+          -0.3865,
+          -0.1399
+        ],
+        "days": 76,
+        "first_half_avg_R": -0.2142,
+        "max_drawdown_R": 936.9,
+        "n": 3297,
+        "profit_factor": 0.58,
+        "second_half_avg_R": -0.3559,
+        "total_R": -885.3,
+        "win_pct": 32.9
+      },
+      "TRANSITION": {
+        "avg_R": -0.2976,
+        "ci95": [
+          -0.4344,
+          -0.1618
+        ],
+        "days": 49,
+        "first_half_avg_R": -0.1264,
+        "max_drawdown_R": 638.2,
+        "n": 2023,
+        "profit_factor": 0.54,
+        "second_half_avg_R": -0.5004,
+        "total_R": -602.1,
+        "win_pct": 32.7
+      },
+      "TREND": {
+        "avg_R": -0.3096,
+        "ci95": [
+          -0.4449,
+          -0.158
+        ],
+        "days": 75,
+        "first_half_avg_R": -0.381,
+        "max_drawdown_R": 1409.2,
+        "n": 4477,
+        "profit_factor": 0.53,
+        "second_half_avg_R": -0.2649,
+        "total_R": -1385.9,
+        "win_pct": 32.9
+      }
+    },
+    "trend": {
+      "BEAR": {
+        "avg_R": -0.2628,
+        "ci95": [
+          -0.4166,
+          -0.1029
+        ],
+        "days": 61,
+        "first_half_avg_R": -0.1098,
+        "max_drawdown_R": 872.8,
+        "n": 2850,
+        "profit_factor": 0.59,
+        "second_half_avg_R": -0.3218,
+        "total_R": -749.1,
+        "win_pct": 34.9
+      },
+      "BULL": {
+        "avg_R": -0.3427,
+        "ci95": [
+          -0.4555,
+          -0.233
+        ],
+        "days": 63,
+        "first_half_avg_R": -0.3356,
+        "max_drawdown_R": 828.0,
+        "n": 2341,
+        "profit_factor": 0.5,
+        "second_half_avg_R": -0.352,
+        "total_R": -802.1,
+        "win_pct": 30.2
+      },
+      "STRONG_BEAR": {
+        "avg_R": -0.4529,
+        "ci95": [
+          -0.5907,
+          -0.2855
+        ],
+        "days": 41,
+        "first_half_avg_R": -0.6678,
+        "max_drawdown_R": 1326.1,
+        "n": 2928,
+        "profit_factor": 0.36,
+        "second_half_avg_R": -0.3331,
+        "total_R": -1326.1,
+        "win_pct": 26.2
+      },
+      "STRONG_BULL": {
+        "avg_R": 0.0024,
+        "ci95": [
+          -0.2073,
+          0.1978
+        ],
+        "days": 35,
+        "first_half_avg_R": 0.0024,
+        "max_drawdown_R": 279.2,
+        "n": 1678,
+        "profit_factor": 1.0,
+        "second_half_avg_R": null,
+        "total_R": 4.0,
+        "win_pct": 44.7
+      }
+    },
+    "volatility": {
+      "HIGH": {
+        "avg_R": -0.2806,
+        "ci95": [
+          -0.5161,
+          0.0036
+        ],
+        "days": 33,
+        "first_half_avg_R": null,
+        "max_drawdown_R": 670.8,
+        "n": 1919,
+        "profit_factor": 0.57,
+        "second_half_avg_R": -0.2806,
+        "total_R": -538.4,
+        "win_pct": 32.5
+      },
+      "LOW": {
+        "avg_R": -0.3592,
+        "ci95": [
+          -0.4802,
+          -0.2238
+        ],
+        "days": 52,
+        "first_half_avg_R": -0.3176,
+        "max_drawdown_R": 712.6,
+        "n": 1942,
+        "profit_factor": 0.48,
+        "second_half_avg_R": -0.5955,
+        "total_R": -697.6,
+        "win_pct": 29.1
+      },
+      "NORMAL": {
+        "avg_R": -0.3084,
+        "ci95": [
+          -0.4194,
+          -0.2005
+        ],
+        "days": 70,
+        "first_half_avg_R": -0.0739,
+        "max_drawdown_R": 1010.0,
+        "n": 3111,
+        "profit_factor": 0.54,
+        "second_half_avg_R": -0.3405,
+        "total_R": -959.4,
+        "win_pct": 32.4
+      },
+      "UNKNOWN": {
+        "avg_R": -0.24,
+        "ci95": [
+          -0.4035,
+          -0.0605
+        ],
+        "days": 45,
+        "first_half_avg_R": -0.24,
+        "max_drawdown_R": 921.5,
+        "n": 2825,
+        "profit_factor": 0.59,
+        "second_half_avg_R": null,
+        "total_R": -677.9,
+        "win_pct": 36.2
+      }
+    }
+  },
+  "data": {
+    "bad_ohlc": 0,
+    "first_day": "2024-11-27",
+    "index_bars": 494,
+    "last_day": "2026-11-26",
+    "missing_vs_nifty_pct": 0.0,
+    "stocks": 495,
+    "weekend_bars": 456
+  },
+  "definitions": {
+    "breakout": "UP if today's close is above the highest high of the previous 20 bars, DOWN if below the lowest low, else NONE.",
+    "events": "Not assessed: no verified economic or corporate event calendar is available.",
+    "reversal": "Flag if the sign of EMA20 minus EMA50 changed within the last 10 bars.",
+    "structure": "Efficiency ratio over 20 bars = |net change| / sum of daily changes. TREND at 0.35 or above, RANGE below 0.20, else TRANSITION.",
+    "trend": "STRONG_BULL: close > EMA20 > EMA50, EMA20 over EMA50 by 1.5% or more and EMA20 rising over 10 bars. BULL: close > EMA20 > EMA50. STRONG_BEAR and BEAR mirror it. Otherwise SIDEWAYS.",
+    "volatility": "ATR(14) as a percent of the close, ranked against the previous 250 bars (including today). HIGH at the 80th percentile or above, LOW at the 20th or below, else NORMAL. UNKNOWN with fewer than 120 values."
+  },
+  "fingerprint": "e38c6a052e162c23",
+  "gating": {
+    "structure": {
+      "chosen": "RANGE",
+      "chosen_train_avg_R": -0.2772,
+      "cost_sensitivity": {
+        "0.0": -0.2266,
+        "0.2": -0.2708,
+        "0.4": -0.3149,
+        "0.6": -0.359
+      },
+      "halves": [
+        {
+          "avg_R": -0.3104,
+          "n": 365,
+          "pool_avg_R": -0.4622
+        },
+        {
+          "avg_R": -0.2473,
+          "n": 617,
+          "pool_avg_R": -0.1041
+        }
+      ],
+      "p_perm": 0.3403,
+      "pool": {
+        "avg_R": -0.2823,
+        "max_drawdown_R": 1019.5,
+        "n": 3341,
+        "profit_factor": 0.56,
+        "total_R": -943.2,
+        "win_pct": 32.9
+      },
+      "random_ci95": [
+        -0.3391,
+        -0.2272
+      ],
+      "random_mean_avg_R": -0.2827,
+      "selected": {
+        "avg_R": -0.2708,
+        "max_drawdown_R": 266.2,
+        "n": 982,
+        "profit_factor": 0.56,
+        "total_R": -265.9,
+        "win_pct": 31.3
+      },
+      "selected_ci95": [
+        -0.4367,
+        -0.0488
+      ],
+      "selected_days": 23,
+      "test_first_day": "2026-03-13",
+      "test_signals": 3341,
+      "train_label_avg_R": {
+        "RANGE": -0.2772,
+        "TRANSITION": -0.295,
+        "TREND": -0.4348
+      },
+      "train_signals": 6094,
+      "verdict": "NO EDGE",
+      "why": "net expectancy is -0.271 R per trade after costs, so it loses money"
+    },
+    "trend": {
+      "chosen": "STRONG_BULL",
+      "chosen_train_avg_R": 0.0024,
+      "pool": {
+        "avg_R": -0.2823,
+        "max_drawdown_R": 1019.5,
+        "n": 3341,
+        "profit_factor": 0.56,
+        "total_R": -943.2,
+        "win_pct": 32.9
+      },
+      "selected": {
+        "n": 0
+      },
+      "test_first_day": "2026-03-13",
+      "test_signals": 3341,
+      "train_label_avg_R": {
+        "BEAR": -0.4143,
+        "BULL": -0.4105,
+        "STRONG_BEAR": -0.6678,
+        "STRONG_BULL": 0.0024
+      },
+      "train_signals": 6094,
+      "verdict": "INCONCLUSIVE",
+      "why": "the chosen label has 0 test signals"
+    },
+    "volatility": {
+      "chosen": "LOW",
+      "chosen_train_avg_R": -0.3818,
+      "cost_sensitivity": {
+        "0.0": 0.2261,
+        "0.2": 0.1718,
+        "0.4": 0.1175,
+        "0.6": 0.0632
+      },
+      "halves": [
+        {
+          "avg_R": null,
+          "n": 0,
+          "pool_avg_R": -0.4622
+        },
+        {
+          "avg_R": 0.1718,
+          "n": 79,
+          "pool_avg_R": -0.1041
+        }
+      ],
+      "p_perm": 0.001,
+      "pool": {
+        "avg_R": -0.2823,
+        "max_drawdown_R": 1019.5,
+        "n": 3341,
+        "profit_factor": 0.56,
+        "total_R": -943.2,
+        "win_pct": 32.9
+      },
+      "random_ci95": [
+        -0.5017,
+        -0.0436
+      ],
+      "random_mean_avg_R": -0.2857,
+      "selected": {
+        "avg_R": 0.1718,
+        "max_drawdown_R": 5.2,
+        "n": 79,
+        "profit_factor": 1.42,
+        "total_R": 13.6,
+        "win_pct": 50.6
+      },
+      "selected_ci95": [
+        0.0903,
+        0.2241
+      ],
+      "selected_days": 4,
+      "test_first_day": "2026-03-13",
+      "test_signals": 3341,
+      "train_label_avg_R": {
+        "LOW": -0.3818,
+        "NORMAL": -0.4851
+      },
+      "train_signals": 6094,
+      "verdict": "INCONCLUSIVE",
+      "why": "only 79 test signals in the chosen regime (need 100)"
+    }
+  },
+  "regime_lookahead_check": {
+    "mismatches": 0,
+    "samples": 150
+  },
+  "seed": 7,
+  "signals": 9797,
+  "time_in_state_pct": {
+    "breakout": {
+      "DOWN": 6.2,
+      "NONE": 86.4,
+      "UP": 7.4
+    },
+    "reversal": {
+      "NONE": 81.8,
+      "WATCH": 18.2
+    },
+    "structure": {
+      "RANGE": 54.7,
+      "TRANSITION": 21.8,
+      "TREND": 23.4
+    },
+    "trend": {
+      "BEAR": 19.3,
+      "BULL": 24.4,
+      "SIDEWAYS": 34.5,
+      "STRONG_BEAR": 10.3,
+      "STRONG_BULL": 11.5
+    },
+    "volatility": {
+      "HIGH": 17.7,
+      "LOW": 32.9,
+      "NORMAL": 32.6,
+      "UNKNOWN": 16.8
+    }
+  },
+  "trend_by_volatility_days": {
+    "BEAR | HIGH": 13,
+    "BEAR | LOW": 15,
+    "BEAR | NORMAL": 44,
+    "BEAR | UNKNOWN": 12,
+    "BULL | HIGH": 4,
+    "BULL | LOW": 52,
+    "BULL | NORMAL": 40,
+    "BULL | UNKNOWN": 10,
+    "SIDEWAYS | HIGH": 31,
+    "SIDEWAYS | LOW": 59,
+    "SIDEWAYS | NORMAL": 44,
+    "SIDEWAYS | UNKNOWN": 16,
+    "STRONG_BEAR | HIGH": 26,
+    "STRONG_BEAR | NORMAL": 8,
+    "STRONG_BEAR | UNKNOWN": 11,
+    "STRONG_BULL | HIGH": 3,
+    "STRONG_BULL | LOW": 17,
+    "STRONG_BULL | NORMAL": 6,
+    "STRONG_BULL | UNKNOWN": 24
+  },
+  "verdict": {
+    "by_dimension": {
+      "structure": "NO EDGE",
+      "trend": "INCONCLUSIVE",
+      "volatility": "INCONCLUSIVE"
+    },
+    "overall": "INCONCLUSIVE",
+    "reading": "Regime labels are for understanding the market. They are not a reason to change any signal, stop or order unless the verdict is EDGE and holds on newer data."
+  }
+}

@@ -2,7 +2,7 @@
 name: trader-timemachine
 description: >-
   Time Machine. Replays every possible outcome of a trade before you risk a
-  dollar: 10,000 simulated sessions plus every past time the setup fired.
+  rupee: 10,000 simulated sessions plus every past time the setup fired.
   Takes the plan from trader-exit (entry, stop, target), rebuilds the rest of
   the day 10,000 times from the stock's own 5-minute bars over the last 60
   days, and re-runs the same rule on every past session. Prints the odds of
@@ -12,7 +12,8 @@ description: >-
   "replay this trade", "what are the odds", "simulate this trade", "monte
   carlo", "backtest this setup", "how often does this hit the target", "is
   this a coin flip", or after /trader-exit writes a plan, before
-  /trader-budget.
+  /trader-budget. Built for NSE stocks (RELIANCE, TCS, HDFCBANK; Yahoo
+  RELIANCE.NS data), IST session 9:15 AM to 3:30 PM.
 argument-hint: "[path to plan.json, or TICKER]"
 ---
 
@@ -32,16 +33,16 @@ good-looking replay does not change that.
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run                    # trader/plan.json, 10,000 replays, seed 19
 python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run --write            # also save trader/timemachine.json
-python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run --until 15:55      # end each replay at your flat-by time
+python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run --until 15:15      # end each replay at your flat-by time
 python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run --json
-python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run --symbol TSLA --date 2026-10-19 \
-    --entry 364.18 --stop 358.32 --target 370.04 --entry-time "10:15 AM"
+python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run --symbol RELIANCE --date 2026-11-02 \
+    --entry 1234.50 --stop 1223.10 --target 1245.90 --entry-time "09:35 AM"
 python3 "${CLAUDE_SKILL_DIR}/timemachine.py" chart --from           # ASCII fan chart of the saved run
 ```
 
 Other flags: `--replays N`, `--seed N` (default 19), `--window N` (default 2
 bars), `--offline FILE` (a saved Yahoo chart JSON, `.json` or `.json.gz`),
-`--now "2026-10-19 10:15"` (New York time) to pin the clock.
+`--now "2026-11-02 10:15"` (IST time) to pin the clock. A ticker without a suffix means NSE (`RELIANCE` is `RELIANCE.NS`); `.BO` picks the BSE.
 
 ## What it reads and writes
 
@@ -53,17 +54,20 @@ bars), `--offline FILE` (a saved Yahoo chart JSON, `.json` or `.json.gz`),
 
 ## How it works
 
-1. **The pool.** It keeps only FULL sessions before the plan's date: all 78
-   five-minute bars, 9:30 to 4:00 New York time. Half days, gaps and today
-   are left out. Every bar becomes four ratios to the bar before it:
-   open, high, low and close over the previous close.
+1. **The pool.** It keeps only FULL sessions before the plan's date: all
+   75 five-minute bars, 9:15 AM to 3:30 PM IST. Yahoo's NSE feed often has no
+   price for the last bars (most days 3:20 and 3:25 PM) or an odd bar mid-session,
+   so a session with its first bar and at most 5 missing bars still counts: each
+   gap is filled flat at the previous close, and the run says how many it filled.
+   Short days (the Diwali Muhurat hour), bigger gaps and today are left out.
+   Every bar becomes four ratios to the bar before it: open, high, low and close over the previous close.
 2. **One replay.** Start at the entry price. For each bar left in the day,
    pick a past bar from the same time of day (plus or minus 2 bars) at
    random, and scale it to the current price. Bar by bar, it checks the stop
    first, then the target. A bar that touches both counts as the stop.
 3. **10,000 replays** give four odds. Target first. Stop first. Neither,
-   which means the trade was still open at `--until` (default 4:00 PM, the
-   close, or 1:00 PM on an NYSE early-close day). Green, which means target
+   which means the trade was still open at `--until` (default 3:30 PM, the
+   close; the NSE has no early-close days). Green, which means target
    first or above the entry at `--until`.
    R is +1 at a 1R target, -1 at the stop, and otherwise the distance from
    the entry at `--until` divided by the risk. A gap through the stop still
@@ -100,7 +104,7 @@ grid). A live in-progress bar is never used.
 
 1. Make sure `trader/plan.json` is today's plan from `/trader-exit`. If there
    is none, run that first, or pass the plan as flags.
-2. Run `timemachine.py run --write`. Add `--until 15:55` when the plan has a
+2. Run `timemachine.py run --write`. Add `--until 15:15` when the plan has a
    flat-by time, so "neither" means still open at the time you would get out.
 3. Tell the user, in this order: the four odds, the median and the 5 to 95
    range of the price at the close, the average R, the history line, then the
@@ -114,28 +118,30 @@ grid). A live in-progress bar is never used.
 
 ## Example: the reel
 
-TSLA, Monday 2026-10-19. The 15-minute opening range is 354.47 to 362.18.
-The 10:10 bar closes above it: entry 364.18 at 10:15 AM (bar 8), stop 358.32
-(the range midpoint, rounded down), target 370.04 (1R, risk 5.86 a share).
+RELIANCE, Monday 2026-11-02. The 15-minute opening range is 1214.60 to 1231.60.
+The 9:30 bar closes above it: entry 1234.50 at 9:35 AM (bar 3), stop 1223.10
+(the range midpoint, rounded down to the Rs 0.05 tick), target 1245.90 (1R, risk
+11.40 a share).
 
 ```
-10,000 replays of the rest of the session, 10:15 AM to 4:00 PM (69 five-minute bars), seed 19.
-  target first   29.4 %
-  stop first     25.5 %
-  neither        45.1 %   still open at 4:00 PM
-  green          51.7 %   target first, or above the entry at 4:00 PM
-  Price at 4:00 PM: median 364.36, 90 % of replays between 355.54 and 373.54.
-  Average R: +0.034
-History: the same rule on each of those 59 real sessions fired 33 times:
-13 target, 15 stop, 5 neither. Average R -0.062.
-Close to a coin flip: target first 29.4 % vs stop first 25.5 %.
-45.1 % of the replays hit neither by 4:00 PM; the price at 4:00 PM decides those.
+10,000 replays of the rest of the session, 9:35 AM to 3:30 PM (71 five-minute bars), seed 19.
+  target first   29.7 %
+  stop first     34.9 %
+  neither        35.4 %   still open at 3:30 PM
+  green          47.0 %   target first, or above the entry at 3:30 PM
+  Price at 3:30 PM: median 1233.03, 90 % of replays between 1213.15 and 1252.90.
+  Average R: -0.058
+History: the same rule on each of those 58 real sessions fired 30 times:
+13 target, 12 stop, 5 neither. Average R +0.001.
+Close to a coin flip: target first 29.7 % vs stop first 34.9 %.
+Filled 110 missing 5-minute bar(s) flat at the previous close.
 ```
 
 At 1R the target has to come first in half of the replays that hit one
-side. It did in 53.6 %. The replays came out close to a coin flip, and the
-real history was slightly worse than even. That is the honest answer for this setup, and it is what
-the user should hear before `/trader-budget` sizes 8 shares.
+side. It did in 46.0 %. The replays came out close to a coin flip, leaning a
+little toward the stop, and the real history was even. That is the honest
+answer for this setup, and it is what the user should hear before
+`/trader-budget` sizes the shares.
 
 ## Rules
 

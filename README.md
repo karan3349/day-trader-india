@@ -1,216 +1,206 @@
 # The Day Trader skill
 
-11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.
+11 Claude skills for day trading the Indian market (NSE): scan Nifty 500 charts, time every entry and exit, size to your budget, and replay every outcome before you risk a rupee.
 
-Free, MIT, no signup, no API key. The tools are plain Python that read free
-public data: Yahoo Finance charts, Nasdaq Trader's symbol lists, SEC EDGAR
-and the House Clerk.
+Free, MIT, no signup. The tools are plain Python that read free public data (Yahoo Finance charts, NSE lists) and, for your own account, Angel One's SmartAPI.
 
-One scans thousands of charts for setups. Another tracks breaking news on
-every stock you watch. One watches a setup bar by bar and tells you the moment
-to get in, and another sets your stop and your target before you do. And the
-craziest one is the Time Machine: before you risk a dollar, it replays the
-rest of the session 10,000 times from the stock's own recent bars, plus every
-past day the same setup fired, and tells you the honest odds.
+This is an India adaptation of Jake Schincariol's US day-trader-skill (MIT, credit kept). Times are IST, money is in rupees, tickers are NSE (`RELIANCE`, `TCS`, `M&M`).
 
-And no trade goes through until you say yes. Nothing in this pack can place
-an order on its own. Paper trading is the default.
+No trade goes through until you say yes. Nothing here places an order on its own, and the broker tool defaults to a dry run.
 
-> **Looking for the original Trader skill?** Copy an investor's 13F, the
-> stock screener, tax lots and rebalancing live in
-> [github.com/Jakeschincariol/trader-skill](https://github.com/Jakeschincariol/trader-skill).
-> This repo is its day-trading sequel: the Trader skill v2.
+## Status, honestly
+
+| skill | state |
+| --- | --- |
+| scanner, entry, exit, timemachine, budget, risk, alerts, broker, dashboard | converted to NSE and IST, tests pass |
+| news | NSE announcements plus Yahoo headlines; NSE sometimes stalls or times out from Python, headlines still run |
+| analyst | reads NSE quarterly results (XBRL) and the results calendar; NSE's lists can be stale (TCS, Reliance and HDFC Bank stopped at December 2024 when tested), so a `--csv` fallback exists; older pre-2023 filings are not readable |
+
+Not verified against a live account: the Angel One response field names, whether SmartAPI is free, whether equity bracket (ROBO) orders exist, and the real instrument master (the F&O lot sizes in the tests are synthetic). Orders need a static IP registered with Angel One (a notice says from 1 April 2026; check it on your account).
+
+## Your profile (defaults)
+
+Total capital Rs 50,000 (`max_total_capital_inr`). F&O only on stock derivatives with monthly expiry; index contracts and weekly expiries are blocked. Stock F&O is off until you set `allow_stock_fno`. Long side only, no margin, no short selling.
 
 ## Install
 
-Paste this into Claude:
-
-```
-https://github.com/Jakeschincariol/day-trader-skill
-
-install skill
-```
-
-Or as a plugin, in Claude Code:
-
-```
-/plugin marketplace add Jakeschincariol/day-trader-skill
-/plugin install day-trader-skill@day-trader-skill
-```
-
-Claude Code namespaces plugin skills, so installed as a plugin they show up as
-`/day-trader-skill:trader-scanner` and so on. Copy the folders instead if you want
-plain `/trader-scanner`:
+Copy the folders into your Claude skills directory:
 
 ```bash
-git clone https://github.com/Jakeschincariol/day-trader-skill.git
-cp -r day-trader-skill/trader-* ~/.claude/skills/
+cp -r trader-* ~/.claude/skills/
 ```
 
-Project-local instead of global: copy the same folders into your repo's
-`.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the
-top of a chat and it runs as a mode. You lose the Python tools, but the method
-works.
-
-The tools need Python 3.8 or newer. Nothing to pip install. The SEC tools
-(news filings, the analyst) ask you to identify yourself: put your name and
-email in `trader/config.json` (`"sec_user_agent": "Your Name you@example.com"`)
-or in the `SEC_USER_AGENT` environment variable.
+The tools need Python 3.8 or newer and nothing to pip install, except the optional Angel One tools: `pip install smartapi-python pyotp logzero websocket-client`.
 
 ## The eleven
 
-| command | job | what it does |
-| --- | --- | --- |
-| `/trader-scanner` | Chart Scanner | Scans thousands of charts for setups: opening-range breakouts, flags, oversold bounces. |
-| `/trader-news` | News Monitor | Tracks breaking news on every stock you watch and flags what moves it. |
-| `/trader-entry` | Entry Timer | Watches a setup bar by bar and tells you the moment to get in. |
-| `/trader-exit` | Exit Planner | Sets your stop and your target before you enter, so you know when to get out. |
-| `/trader-timemachine` | Time Machine | Replays every possible outcome of a trade before you risk a dollar: 10,000 simulated sessions plus every past time the setup fired. |
-| `/trader-risk` | Risk Manager | Checks every trade against your limits and stops anything over them. |
-| `/trader-budget` | Budget Manager | Sizes every position to your budget and your max loss per trade. |
-| `/trader-broker` | Order Executor | Sends approved orders to your broker, paper trading by default, never without your yes. |
-| `/trader-alerts` | Price Alerts | Rings when a price, a stop or the opening bell hits. |
-| `/trader-analyst` | Earnings Analyst | Reads earnings reports and sums up what changed. |
-| `/trader-pelosi` | Pelosi Tracker | Reads Congress's stock-trade disclosures the minute they are filed. |
+| command | job |
+| --- | --- |
+| `/trader-scanner` | Scans Nifty 500 (or F&O stocks) for opening-range breakouts, flags, oversold bounces. |
+| `/trader-news` | Headlines and NSE announcements for the stocks you watch. |
+| `/trader-entry` | Watches a setup bar by bar and says when to get in (opening range 09:15 to 09:30 IST). |
+| `/trader-exit` | Sets your stop and target before you enter (0.05 tick). |
+| `/trader-timemachine` | Replays 10,000 simulated sessions plus every past time the setup fired. |
+| `/trader-risk` | Checks every trade against your limits, including the Rs 50,000 cap. |
+| `/trader-budget` | Sizes shares or F&O lots to your budget and max loss. |
+| `/trader-broker` | Angel One ticket and executor, dry run by default, never without your yes. |
+| `/trader-alerts` | Price alerts and the NSE clock (holidays for 2026). |
+| `/trader-analyst` | Reads NSE quarterly results and tells you when a company reports. |
+| `/trader-dashboard` | Local HUD dashboard: every agent, its state, your portfolio, the guarded Approve button. |
 
 ## How to use it
 
-Everything lands in a `trader/` folder in your project, and each skill reads
-what the last one wrote:
+Everything lands in a `trader/` folder, and each skill reads what the last one wrote:
 
 ```
 scanner -> news -> entry -> exit -> timemachine -> budget -> risk -> broker   (one trade)
-alerts: stop, target, flat by the close                                       (while it is open)
-news / analyst / pelosi                                                        (on a schedule)
+alerts: stop, target, flat by 15:15                                          (while it is open)
+dashboard                                                                     (shows all of it)
 ```
-
-An example, the trade in the reel: Tesla, Monday October 19 2026, real data.
-
-1. **`/trader-scanner`** at 10:15 AM ET: of the 231 charts in the reel's
-   scan, 42 had closed above their 15-minute opening range. TSLA is one: range 354.47 to 362.18,
-   the 10:10 candle closed at 364.18, 0.55 % over the top.
-2. **`/trader-news`**: the morning's TSLA headlines, in New York time
-   ("Tesla-SpaceX Merger Mania Strikes Wall Street Ahead of Earnings", 8:04,
-   tagged earnings and deal). Tesla reports this week: a day trade is out
-   before the close, so it is not exposed to the report.
-3. **`/trader-entry`** watched TSLA bar by bar. At 10:12 it said waiting (the
-   10:10 bar was still forming). At 10:15 it said triggered: the first
-   5-minute close above the range, 364.18.
-4. **`/trader-exit`** set the plan before the entry: stop at the range's
-   midpoint, 358.32, so 5.86 a share at risk; target one times that risk,
-   370.04; flat by 3:55 PM either way.
-5. **`/trader-timemachine`** replayed the rest of the day 10,000 times, each
-   5-minute candle drawn from TSLA's own candles at that time of day over the
-   previous 59 sessions (seed 19, so anyone can repeat it): target first
-   29.4 %, stop first 25.5 %, still open at the close 45.1 %. It also re-ran
-   the same rule on those 59 real sessions: it fired 33 times, 13 hit the
-   target, 15 the stop, 5 neither. Its verdict: close to a coin flip. That is
-   the point of looking before you risk a dollar.
-6. **`/trader-budget`** with a $5,000 account and a $50 max loss per trade:
-   50 / 5.86 = 8 shares ($2,913.44). If the stop fills at 358.32, the loss is
-   $46.88. It writes one bracket order: buy 8 TSLA, stop-loss 358.32,
-   take-profit 370.04.
-7. **`/trader-risk`** checks it against your limits: the max loss, the daily
-   loss limit, trades per day, reward to risk, the entry window, position
-   size and cash. PASS or BLOCK, with the reason.
-8. **`/trader-broker`** shows you the ticket in plain words. You type yes for
-   that exact order. Claude calls your brokerage connector (Alpaca's MCP
-   server, paper account by default), and Claude's own "Allow once / Deny"
-   card asks you one more time.
-9. **`/trader-alerts`** rings on the stop, the target and at 3:55 PM to
-   flatten whatever is still open.
 
 ## The tools
 
-All standard-library Python. The data tools read public endpoints and are
-polite about it.
-
 ```bash
-python3 trader-scanner/scan.py universe                                # ~5,900 US stocks, Nasdaq Trader
-python3 trader-scanner/scan.py daily                                   # pre-market setups, whole universe
-python3 trader-scanner/scan.py orb --at 10:15                          # opening-range breakouts so far
-python3 trader-news/news.py --tickers TSLA --hours 12                  # headlines, 8-Ks, today's move
-python3 trader-entry/entry.py check TSLA --setup orb                   # waiting / triggered / expired
-python3 trader-entry/entry.py watch TSLA --every 30                    # bar by bar until it triggers
-python3 trader-exit/exit.py plan --stop or-mid --target 1R --write     # -> trader/plan.json
-python3 trader-timemachine/timemachine.py run --write                  # 10,000 replays + the history
-python3 trader-budget/size.py --write                                  # -> trader/orders.json
-python3 trader-risk/check.py                                           # PASS / BLOCK per order
-python3 trader-broker/ticket.py show                                   # the tickets, READY or not
-python3 trader-alerts/alerts.py add --from-plan                        # stop, target, flat by close
-python3 trader-alerts/alerts.py check                                  # rings what hit, once
-python3 trader-analyst/facts.py TSLA                                   # quarters, growth, EPS
-python3 trader-pelosi/ptr.py index --member pelosi                     # her PTRs this year
+python3 trader-scanner/scan.py universe                       # Nifty 500 (--source all, --source fno)
+python3 trader-scanner/scan.py daily                          # pre-market setups
+python3 trader-scanner/scan.py orb --at 09:35                 # opening-range breakouts so far
+python3 trader-entry/entry.py check RELIANCE --setup orb
+python3 trader-exit/exit.py plan --stop or-mid --target 1R --write
+python3 trader-timemachine/timemachine.py run --write
+python3 trader-budget/size.py --write                         # -> trader/orders.json
+python3 trader-budget/size.py --fno SBIN --kind call          # F&O lots (monthly stock options)
+python3 trader-risk/check.py                                  # PASS / BLOCK per order
+python3 trader-broker/ticket.py show                          # the tickets, READY or not
+python3 trader-alerts/alerts.py clock                         # is NSE open?
+python3 trader-dashboard/morning.py                           # the whole morning routine, one summary (waits for 9:35 IST)
+python3 trader-dashboard/dashboard.py --demo                  # http://127.0.0.1:8765
+python3 trader-dashboard/angel_portfolio.py                   # read-only portfolio from Angel One
+python3 -m unittest discover -s tests -q
 ```
 
+Angel One keys go in environment variables only (`ANGEL_API_KEY`, `ANGEL_CLIENT_CODE`, `ANGEL_PIN`, `ANGEL_TOTP_SECRET`), never in a chat or a file.
+
+## The web app (decision support, local only)
+
+`webapp/` is a local dashboard on top of the skills above: scheduled NSE scans, news analysis, conditional trade candidates and monitoring of trades you have taken. It reuses the tested scanner, entry, exit, budget and risk code; it adds no new trading rules. **It never places, modifies or cancels a broker order**: no route touches a broker, and it does not load `trader-broker` at all. It is decision-support software, not financial advice.
+
+### Install and run
+
 ```bash
-python3 -m unittest discover -s tests -v
+webapp/dev.sh demo     # fixtures, no keys, no scheduler:  UI http://127.0.0.1:5173
+webapp/dev.sh          # real mode: delayed Yahoo data, scheduler on
+webapp/test.sh         # the whole test suite plus the frontend typecheck and build
 ```
 
-The tests run offline, on fixtures cut from real data: TSLA's 5-minute bars
-for the 60 days to October 19 2026, the 10:15 AM opening-range scan, Yahoo's
-TSLA headlines that morning, the House Clerk's 2026 index, real PTR text and
-real XBRL facts. They reproduce every number in the example above.
+`dev.sh` creates `webapp/.venv` (FastAPI, uvicorn, httpx) and runs `npm install` on first use. It needs Python 3.8+ (3.10+ for FastAPI) and Node 18+. To start the pieces yourself:
+
+```bash
+cd webapp/backend && ../.venv/bin/python -m uvicorn dtapp.api:build --factory --host 127.0.0.1 --port 8000   # API
+cd webapp/backend && ../.venv/bin/python -m dtapp.worker                                                       # scheduler
+cd webapp/frontend && npm run dev                                                                              # UI (proxies /api)
+```
+
+For a single served app, run `npm run build` in `webapp/frontend`; the API then serves `dist/` at http://127.0.0.1:8000.
+
+### Demo mode
+
+`DT_DEMO=1` (or `webapp/dev.sh demo`) replays the repo's recorded fixtures for Tuesday 3 November 2026 at a fixed demo clock of 10:30 IST, with its own database (`webapp/data/demo.sqlite`). Every badge says DEMO, a banner says so, and the demo headlines are prefixed "[DEMO]" and are synthetic. The "AI analyses" are hand-written canned text (`webapp/demo/analyses.json`), not a model's output. The scheduler is off in demo; press the Refresh buttons. The demo produces one card in every state: CANDIDATE, CONDITIONAL, INVALIDATED, WATCH and NO TRADE.
+
+### Environment variables
+
+Copy `webapp/.env.example` to `webapp/.env`. Names only; put your own values there, never in chat, never in git.
+
+| name | purpose |
+| --- | --- |
+| `AI_PROVIDER` | `none` (default), `anthropic` or `openai_compatible` |
+| `AI_MODEL`, `AI_API_KEY`, `AI_BASE_URL` | model, key (server side only, never sent to the UI or logged), endpoint for `openai_compatible` |
+| `MARKET_PROVIDER` | `yahoo` (default, unofficial and delayed) or `licensed` (needs an adapter you write) |
+| `LICENSED_FEED_API_KEY` | read by your own licensed-feed adapter |
+| `DT_NSE_ANNOUNCEMENTS` | `1` to opt in to NSE corporate announcements (an undocumented endpoint; off by default) |
+| `DT_WATCHLIST` | NSE symbols to watch; otherwise `trader/watchlist.json`, then the first 50 of `trader/universe.txt` |
+| `DT_OR_MINUTES`, `DT_SCAN_INTERVAL_MIN`, `DT_NEWS_INTERVAL_MIN`, `DT_MONITOR_INTERVAL_MIN` | opening range (15), repeat scan (15), news (10), trade monitor (5) |
+| `DT_MAX_DATA_AGE_MIN`, `DT_NEWS_MAX_AGE_HOURS` | data older than this is STALE (25 min); news older than this makes no candidate (24 h) |
+| `TRADER_CONFIG` | your budget and risk rules (default `trader/config.json`, else the repo's example Rs 50,000 rules) |
+| `DT_HOST`, `DT_PORT`, `DT_ALLOWED_ORIGINS`, `DT_DB`, `DT_DEMO` | network and storage; the host must be localhost |
+
+### Data sources and freshness labels
+
+Every price, scan and headline carries a source, a timestamp and one of these labels:
+
+| label | meaning |
+| --- | --- |
+| LIVE | from a provider that declares itself real-time (a licensed feed you configure). Nothing in this repo is LIVE by default. |
+| DELAYED | fresh enough for the strategy, but from a delayed source. Yahoo Finance is always DELAYED at best; it is never called real-time. |
+| STALE | older than `DT_MAX_DATA_AGE_MIN`. Stale data cannot produce a candidate or a breakout. |
+| DEMO | recorded or synthetic fixtures. |
+| UNAVAILABLE | the provider failed. The UI says "feed unavailable" with the error. A failed request is never shown as "no news" or an empty result. |
+
+Limits you should know: Yahoo's chart and RSS endpoints are unofficial, rate limited (the app caches 60 seconds, spaces calls and backs off once on HTTP 429) and may change or fail without notice. NSE's announcements endpoint is undocumented and often refuses scripts, so it is opt-in. Check each provider's terms before relying on it. No scraping of web pages is done. A licensed real-time feed, and an AI key, are yours to supply.
+
+### How scan timing works
+
+All times are IST. On trading days (weekdays not in the repo's NSE holiday list; a year the list does not cover shows "holiday status unknown" rather than inventing holidays) the scheduler:
+
+- **09:15** starts the workflow: the pre-market daily scan on the latest *completed* daily bars (today's bar is dropped until the close), a news refresh and a trade monitor pass.
+- **09:35** (09:15 plus the 15-minute opening range plus a 5-minute grace) is the earliest ORB scan. The scan itself refuses to run until the range's bars have closed, so an ORB result never appears at 09:15. It then repeats every `DT_SCAN_INTERVAL_MIN` minutes until the entry cutoff (`no_entries_after`, 15:00).
+- After the cutoff no new CONDITIONAL or CANDIDATE cards appear; monitoring and exit alerts for your trades continue until the close.
+- If the app starts late it runs each missed one-shot job once and only the latest slot of a repeating job. A UNIQUE claim per slot in SQLite plus a lease means two workers, a second web process or a restart cannot run the same slot twice. The scheduler is a separate process (`dtapp.worker`), so extra web workers never schedule anything.
+- Each run records symbols scanned, succeeded, failed and skipped, the data timestamp, and a PARTIAL warning when anything failed.
+
+### Discovery and option picks
+
+`dtapp.discovery` replaces a hand-made watchlist. At 09:15 IST it scores the Nifty 500 on yesterday's daily bars with your 5-step strategy: a Nifty gate (20/50 EMA and higher highs and lows: bullish gives CE ideas only, bearish PE ideas only, sideways means wait), sector strength against Nifty, and an 8-point stock score (sector 2, trend 2, 20-day breakout 2, volume 1, liquidity 1; 6 to 8 is GO). The GO and WAIT stocks join the news and breakout checks. CLI: `python -m dtapp.discovery fetch | today | backtest` (run from `webapp/backend`).
+
+**The backtest found no edge**: over Feb 2025 to Nov 2026, 77 trades of the underlying with a 1.5 ATR stop, a 2R target and a 10-day limit averaged -0.28R against -0.26R for random liquid stocks. Treat the score as a reading list, not a signal. It also ignores option premium, volatility and spreads, and uses today's Nifty 500 (survivorship bias).
+
+`dtapp.options` adds live option data from Angel One, read only (login, `getMarketData`, `optionGreek`; no order calls, and a test enforces it). At 10:00 IST (after the open's wide spreads) it picks an expiry 20 to 45 days out, the ATM and one in-the-money strike, and passes a contract only if delta is 0.5 to 0.7, the bid-ask spread is 5% or less, open interest and volume clear a floor, one lot fits your limits, and the quote's own exchange timestamp is fresh. Anything unreadable is a stated rejection, never a guess. Earnings and event dates are not checked. Angel's reply field names are unverified, so run `python -m dtapp.options probe SBIN` once.
+
+Options cannot be backtested (Angel does not serve expired option history), so they are judged by a **forward paper test**: each chosen contract is logged at the ask and re-priced at the bid at 15:15 on later days, with results on the dashboard. Fewer than about 30 picks says almost nothing.
+
+### Market regime (display and research only)
+
+`dtapp.regime` describes the Nifty on its daily bars as **separate dimensions**, because a market can be bullish and volatile at once: trend (STRONG_BULL, BULL, SIDEWAYS, BEAR, STRONG_BEAR), volatility (HIGH, NORMAL, LOW, ranked against the trailing 250 bars), structure (TREND, TRANSITION, RANGE by the 20-day efficiency ratio), breakout (close beyond the prior 20-day high or low) and a reversal watch (EMA20 crossed EMA50 in the last 10 bars). Event-driven regimes are **not assessed**: no verified event calendar exists here. The thresholds are fixed in the module's header and were not tuned; BULL and BEAR have no minimum EMA spread, so a flat noisy market can still flip between them. Every dashboard reading shows its reasons with the actual numbers and the date of the last bar used. **It feeds no signal, stop, entry, size, risk check or order.**
+
+`webapp/research/regime_study.py` tests the signals by regime (same data, costs and rules as the ML experiment), with a chronological train/test split, day-clustered confidence intervals, a look-ahead check, and a mechanical verdict. Result on this data: **no regime is a usable edge**. Strong bull days were break-even (+0.00 R, 35 days), strong bear days lost the most (-0.45 R), and the one test result that looked good (low volatility, +0.17 R) came from only 4 distinct days, so it is marked inconclusive. Report: `webapp/research/output/regime_report.md`. ML meta-labeling result: `webapp/research/output/ml_meta_report.md` (NO EDGE).
+
+### Backtesting and validation (research only)
+
+`webapp/research/validation_study.py` tests the strategies on **10 years** of Yahoo daily bars for the Nifty 500 (`long_data.py` downloads them to its own folder, never touching the live cache), with an **Indian equity-delivery cost model** (`india_costs.json`: STT, stamp duty, exchange and SEBI charges, GST, DP charge, plus a slippage assumption; rates come from search results quoting Zerodha's page and an NSE circular, dated, with conflicting older figures noted; check your contract note). It compares against Nifty buy and hold, equal-weight buy and hold (survivor-biased) and random liquid entries with the same exits, checks year-by-year stability and an unseen-data holdout (before 2024-11-27), simulates a Rs 50,000 portfolio (1.5% risk, max 2 open) and runs a 5,000-sequence Monte Carlo. Result: **no strategy has a robust edge after costs** (RULE_SCORE -0.05 R, breakout -0.10 R, momentum -0.01 R, oversold bounce -0.04 R per trade; pullback has too few signals). Even random liquid entries with the same exits average -0.09 R, so the exit rules plus costs are themselves a drag. Report: `webapp/research/output/validation_report.md`. Run: `cd webapp/research && python long_data.py && python validation_study.py`.
+
+### The dashboard
+
+Seven tabs (Overview, Ideas, Discovery, Scans, News, My trades, System). Overview answers "what is going on today?" in one sentence. The first time you open it a guided tour walks through every section with **Skip tour / Back / Next** (English or Gujarati; the `?` button reopens it). Each section has a plain subtitle and a "What is this section?" help. Dark and light themes, phone layout, keyboard and screen-reader friendly. Deep links: `#/news?news=ID`, `#/overview?tour=off` (no tour), `?lang=gu`, `?theme=light`. It is display only: no signal, rule or order changed.
+
+### Claude session mode (analysis by Claude in VS Code, no AI API)
+
+Set `AI_PROVIDER=claude_session` and leave `AI_BASE_URL` **empty** in `webapp/.env`. News is stored as "waiting"; Claude, in your VS Code session, reads the waiting items (`python3 webapp/tools/claude_analyst.py pending`), writes an analysis for each and submits it (`submit`). The app checks it with the same strict schema as any API (no prices, stops or probabilities, only the source URLs the app supplied, the stored publish time, the market reaction added by the backend) and labels it "Claude (VS Code session)". Nothing is sent to any AI service. If `AI_BASE_URL` is set, this mode refuses to switch on. Routine: say "jago" before 09:15 for a catch-up, then Claude checks every 5 minutes until 15:30 (see `webapp/CLAUDE-SESSION.md`). It only works while your VS Code session and PC are on, and each wake-up uses your Claude usage. The analysis is an interpretation, can be wrong, and is not advice.
+
+### News to candidate
+
+For each new item the app stores the headline, source, link, publish and fetch times and the symbols it confidently maps to; merges repeats by normalised headline while keeping every source link; ranks official disclosures first; and sends only the headline, a short excerpt and the source list to your AI provider. Article text is treated as untrusted data (fenced in the prompt, stripped of markup, links limited to http and https). The AI must return JSON that is validated before it is saved: unknown fields (probabilities, prices, stops, sizes) are rejected and every citation must be a URL the app supplied. If AI is off or fails, the item shows "AI analysis unavailable". Whether the market has reacted is computed from timestamped bars, not by the AI.
+
+A card can only reach CANDIDATE when recent news reads positive, data is DELAYED, LIVE or DEMO (not STALE or UNAVAILABLE), the opening-range breakout has triggered and still holds, and `trader-exit`, `trader-budget` and `trader-risk` produce a plan, a size and a PASS. The AI never supplies entry, stop, target or quantity. States: WATCH, CONDITIONAL, CANDIDATE, NO TRADE, INVALIDATED.
+
+### Security and risk
+
+- Binds to 127.0.0.1 and refuses other hosts unless `DT_ALLOW_REMOTE=1`; there is no login, so never expose it publicly without your own authentication and hardening.
+- CORS allows only the listed origins. State-changing routes (record a trade, refresh) need a per-process CSRF token, an allowed Origin and a JSON content type.
+- Secrets come from environment variables only and are never returned or logged. Untrusted news is escaped on render; the UI uses no raw-HTML injection.
+- Active trades are typed in by you. A price crossing your stop or target raises an alert, never an inferred fill.
+- Not financial advice. Signals fail and stops can slip. Distributing this publicly, or giving personalised buy or sell recommendations to others, may need review under Indian securities regulation (for example SEBI's investment adviser and research analyst rules); get legal advice first.
 
 ## Fine print
 
-**Not financial advice.** This is software that reads public data and does
-arithmetic. It does not know your situation and it cannot see the future.
-Most people who day trade lose money. You can lose money. Decide for
-yourself, and talk to a licensed professional if you need advice.
+**Not financial advice.** This is software that reads public data and does arithmetic. Most people who day trade lose money. You can lose money.
 
-**No trade goes through until you say yes.** Only `/trader-broker` can lead to
-an order, and only after `/trader-risk` passes that exact order and you type
-yes for it in the chat. Set your brokerage tool to "Needs approval" in Claude
-(Customize, Connectors, tool permissions), never "Always allow", so Claude's
-own "Allow once / Deny" card is a second check. No options, margin, short
-selling or leverage unless you turn them on.
+**No trade goes through until you say yes.** Only `/trader-broker` can lead to an order, only after `/trader-risk` passes that exact order and you type yes for it. Set your brokerage tool to "Needs approval".
 
-**Paper first.** `"paper": true` is the default in `config.example.json`, and
-Alpaca's MCP server defaults to its paper account. Keys live in environment
-variables, never in the chat.
+**A stop is a plan, not a guarantee.** Across a gap a stop can fill far past its price. On Angel One a bracket is an entry plus separate stop and target orders that do not cancel each other.
 
-**The Time Machine is a simulation, not a prediction.** It is built from the
-stock's own last 60 days of 5-minute bars. The future can do things those 60
-days never did: an earnings report, a halt, a headline. Treat its odds as a
-reality check, never as a promise.
+**The data is free and unofficial.** Yahoo's chart endpoint can lag or change. NSE 5-minute bars often have no price for the 15:20 and 15:25 bars, so the Time Machine fills small gaps flat.
 
-**A stop is a plan, not a guarantee.** In a fast market or across a gap, a
-stop order can fill well past its price. The max loss shown is the loss at
-the stop price.
+**Not modelled:** Diwali Muhurat sessions, 2027 holidays, SIPs and mutual funds (not in the trading API; export a statement and use `--import-sip`).
 
-**The data is free and unofficial.** Yahoo Finance's chart endpoint is not an
-official API: it can lag, change or rate-limit you. The scanner and the entry
-timer read 1-minute or 5-minute bars, not every tick. Check anything that
-matters against your broker before you act on it.
+**Taxes and charges.** Brokerage, STT and other charges are not in the sizing. Nothing here is tax advice.
 
-**Day-trading rules.** FINRA removed the $25,000 pattern-day-trader minimum
-on June 4, 2026 (Regulatory Notice 26-10), and brokers may phase the change
-in until October 20, 2027, so yours may still apply the old rule. If it does,
-set `"pdt_guard": true` and `/trader-risk` counts your day trades.
-
-**Congress's trades are public, not inside information.** Members must disclose
-trades over $1,000 within 45 days (the STOCK Act). The Pelosi skill reads those
-public filings the minute they post.
-
-**Taxes.** Day-trading gains are short-term gains, and frequent trading makes
-wash sales likely. Nothing here is tax advice.
-
-## Files
-
-```
-trader-scanner/     SKILL.md, scan.py
-trader-news/        SKILL.md, news.py
-trader-entry/       SKILL.md, entry.py
-trader-exit/        SKILL.md, exit.py
-trader-timemachine/ SKILL.md, timemachine.py
-trader-risk/        SKILL.md, check.py
-trader-budget/      SKILL.md, size.py, config.example.json, targets.example.json
-trader-broker/      SKILL.md, ticket.py, claude_desktop_config.example.json
-trader-alerts/      SKILL.md, alerts.py, alerts.example.json
-trader-analyst/     SKILL.md, facts.py, metrics.example.json
-trader-pelosi/      SKILL.md, ptr.py
-tests/              unittest suite + offline fixtures
-```
-
-MIT. Made by [Jake Schincariol](https://opusjake.ai).
+MIT. Original by [Jake Schincariol](https://opusjake.ai); India adaptation by the repo owner.

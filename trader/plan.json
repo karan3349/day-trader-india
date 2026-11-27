@@ -1,0 +1,30 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "MEESHO.NS",
+  "currency": "INR",
+  "exchange": "NSE",
+  "side": "buy",
+  "date": "2026-11-23",
+  "setup": "orb",
+  "entry": 264.75,
+  "entry_time": "9:50 AM",
+  "entry_bar": 6,
+  "interval": "5m",
+  "opening_range": {
+    "high": 264.0,
+    "low": 260.0,
+    "minutes": 15
+  },
+  "stop": 262.0,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 270.25,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 2.75,
+  "reward_risk": 2.0,
+  "flat_by": "15:15",
+  "stop_detail": "(Rs 264.00 + Rs 260.00) / 2 = Rs 262",
+  "created_at": "2026-11-23T06:41:23Z",
+  "note": "A stop is a plan, not a guarantee: a gap or a fast market can fill past it."
+}

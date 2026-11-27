@@ -1,0 +1,1383 @@
+{
+  "created_by": "trader-scanner",
+  "created_at": "2026-11-23T06:38:59Z",
+  "mode": "orb",
+  "as_of": "2026-11-23 12:08 IST",
+  "universe": 495,
+  "scanned": 359,
+  "failed": 0,
+  "unconfirmed": 0,
+  "source": "yahoo",
+  "or_minutes": 15,
+  "interval": "5m",
+  "filters": {
+    "min_price": 50.0,
+    "min_volume": 0,
+    "affordable": true
+  },
+  "note": "A scan is a list of charts that match a rule, not a list of stocks to buy.",
+  "hits": [
+    {
+      "symbol": "CHENNPETRO",
+      "setups": [
+        "orb"
+      ],
+      "price": 1439.1,
+      "at": "9:35 AM",
+      "bar_start": "09:30",
+      "bar_index": 3,
+      "or_high": 1438.1,
+      "or_low": 1418.4,
+      "pct_over": 0.07,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 34
+      }
+    },
+    {
+      "symbol": "GALLANTT",
+      "setups": [
+        "orb"
+      ],
+      "price": 559.05,
+      "at": "9:35 AM",
+      "bar_start": "09:30",
+      "bar_index": 3,
+      "or_high": 554.8,
+      "or_low": 532.4,
+      "pct_over": 0.77,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 89
+      }
+    },
+    {
+      "symbol": "REDINGTON",
+      "setups": [
+        "orb"
+      ],
+      "price": 334.3,
+      "at": "9:35 AM",
+      "bar_start": "09:30",
+      "bar_index": 3,
+      "or_high": 332.7,
+      "or_low": 328.2,
+      "pct_over": 0.48,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 149
+      }
+    },
+    {
+      "symbol": "SRF",
+      "setups": [
+        "orb"
+      ],
+      "price": 2531.3,
+      "at": "9:35 AM",
+      "bar_start": "09:30",
+      "bar_index": 3,
+      "or_high": 2531.2,
+      "or_low": 2512.0,
+      "pct_over": 0.0,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 19
+      }
+    },
+    {
+      "symbol": "VIJAYA",
+      "setups": [
+        "orb"
+      ],
+      "price": 1593.2,
+      "at": "9:35 AM",
+      "bar_start": "09:30",
+      "bar_index": 3,
+      "or_high": 1583.2,
+      "or_low": 1561.1,
+      "pct_over": 0.63,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 31
+      }
+    },
+    {
+      "symbol": "VMM",
+      "setups": [
+        "orb"
+      ],
+      "price": 92.85,
+      "at": "9:35 AM",
+      "bar_start": "09:30",
+      "bar_index": 3,
+      "or_high": 92.81,
+      "or_low": 92.04,
+      "pct_over": 0.04,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 538
+      }
+    },
+    {
+      "symbol": "COLPAL",
+      "setups": [
+        "orb"
+      ],
+      "price": 1785.3,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 1780.7,
+      "or_low": 1773.0,
+      "pct_over": 0.26,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 28
+      }
+    },
+    {
+      "symbol": "ECLERX",
+      "setups": [
+        "orb"
+      ],
+      "price": 1521.2,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 1517.5,
+      "or_low": 1463.5,
+      "pct_over": 0.24,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 32
+      }
+    },
+    {
+      "symbol": "ITCHOTELS",
+      "setups": [
+        "orb"
+      ],
+      "price": 186.89,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 186.13,
+      "or_low": 184.58,
+      "pct_over": 0.41,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 267
+      }
+    },
+    {
+      "symbol": "JYOTICNC",
+      "setups": [
+        "orb"
+      ],
+      "price": 1060.1,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 1057.5,
+      "or_low": 1041.95,
+      "pct_over": 0.25,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 47
+      }
+    },
+    {
+      "symbol": "NAUKRI",
+      "setups": [
+        "orb"
+      ],
+      "price": 1197.7,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 1196.5,
+      "or_low": 1185.2,
+      "pct_over": 0.1,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 41
+      }
+    },
+    {
+      "symbol": "PERSISTENT",
+      "setups": [
+        "orb"
+      ],
+      "price": 6206.5,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 6199.5,
+      "or_low": 6138.0,
+      "pct_over": 0.11,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 8
+      }
+    },
+    {
+      "symbol": "POLICYBZR",
+      "setups": [
+        "orb"
+      ],
+      "price": 1046.8,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 1044.5,
+      "or_low": 1028.4,
+      "pct_over": 0.22,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 47
+      }
+    },
+    {
+      "symbol": "TECHM",
+      "setups": [
+        "orb"
+      ],
+      "price": 1788.8,
+      "at": "9:40 AM",
+      "bar_start": "09:35",
+      "bar_index": 4,
+      "or_high": 1784.8,
+      "or_low": 1760.4,
+      "pct_over": 0.22,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 27
+      }
+    },
+    {
+      "symbol": "CHOICEIN",
+      "setups": [
+        "orb"
+      ],
+      "price": 733.7,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 733.6,
+      "or_low": 727.5,
+      "pct_over": 0.01,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 68
+      }
+    },
+    {
+      "symbol": "DIVISLAB",
+      "setups": [
+        "orb"
+      ],
+      "price": 11340.0,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 11315.5,
+      "or_low": 11216.0,
+      "pct_over": 0.22,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 4
+      }
+    },
+    {
+      "symbol": "DIXON",
+      "setups": [
+        "orb"
+      ],
+      "price": 13470.0,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 13410.0,
+      "or_low": 13174.0,
+      "pct_over": 0.45,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 3
+      }
+    },
+    {
+      "symbol": "EIHOTEL",
+      "setups": [
+        "orb"
+      ],
+      "price": 336.25,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 335.7,
+      "or_low": 331.2,
+      "pct_over": 0.16,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 148
+      }
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "setups": [
+        "orb"
+      ],
+      "price": 2076.9,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 2073.5,
+      "or_low": 2057.2,
+      "pct_over": 0.16,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 24
+      }
+    },
+    {
+      "symbol": "HONASA",
+      "setups": [
+        "orb"
+      ],
+      "price": 531.85,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 527.95,
+      "or_low": 525.2,
+      "pct_over": 0.74,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 94
+      }
+    },
+    {
+      "symbol": "LALPATHLAB",
+      "setups": [
+        "orb"
+      ],
+      "price": 2066.6,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 2063.0,
+      "or_low": 2017.8,
+      "pct_over": 0.17,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 24
+      }
+    },
+    {
+      "symbol": "RAINBOW",
+      "setups": [
+        "orb"
+      ],
+      "price": 1304.4,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 1284.1,
+      "or_low": 1265.9,
+      "pct_over": 1.58,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 38
+      }
+    },
+    {
+      "symbol": "TCS",
+      "setups": [
+        "orb"
+      ],
+      "price": 2443.5,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 2433.7,
+      "or_low": 2405.0,
+      "pct_over": 0.4,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 20
+      }
+    },
+    {
+      "symbol": "WIPRO",
+      "setups": [
+        "orb"
+      ],
+      "price": 188.75,
+      "at": "9:45 AM",
+      "bar_start": "09:40",
+      "bar_index": 5,
+      "or_high": 188.17,
+      "or_low": 186.74,
+      "pct_over": 0.31,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 264
+      }
+    },
+    {
+      "symbol": "ATHERENERG",
+      "setups": [
+        "orb"
+      ],
+      "price": 1962.0,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 6,
+      "or_high": 1959.9,
+      "or_low": 1940.0,
+      "pct_over": 0.11,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 25
+      }
+    },
+    {
+      "symbol": "MEESHO",
+      "setups": [
+        "orb"
+      ],
+      "price": 264.75,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 6,
+      "or_high": 264.0,
+      "or_low": 260.0,
+      "pct_over": 0.28,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 188
+      }
+    },
+    {
+      "symbol": "STARHEALTH",
+      "setups": [
+        "orb"
+      ],
+      "price": 555.85,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 6,
+      "or_high": 555.5,
+      "or_low": 551.7,
+      "pct_over": 0.06,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 89
+      }
+    },
+    {
+      "symbol": "AIAENG",
+      "setups": [
+        "orb"
+      ],
+      "price": 3452.9,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 7,
+      "or_high": 3430.0,
+      "or_low": 3394.0,
+      "pct_over": 0.67,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 14
+      }
+    },
+    {
+      "symbol": "COFORGE",
+      "setups": [
+        "orb"
+      ],
+      "price": 2142.3,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 7,
+      "or_high": 2138.0,
+      "or_low": 2108.8,
+      "pct_over": 0.2,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 23
+      }
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "setups": [
+        "orb"
+      ],
+      "price": 1130.2,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 7,
+      "or_high": 1129.9,
+      "or_low": 1113.6,
+      "pct_over": 0.03,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 44
+      }
+    },
+    {
+      "symbol": "MPHASIS",
+      "setups": [
+        "orb"
+      ],
+      "price": 2460.8,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 7,
+      "or_high": 2458.0,
+      "or_low": 2430.1,
+      "pct_over": 0.11,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 20
+      }
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "setups": [
+        "orb"
+      ],
+      "price": 1855.5,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 7,
+      "or_high": 1854.1,
+      "or_low": 1837.2,
+      "pct_over": 0.08,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 26
+      }
+    },
+    {
+      "symbol": "TEJASNET",
+      "setups": [
+        "orb"
+      ],
+      "price": 407.45,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 7,
+      "or_high": 403.2,
+      "or_low": 398.5,
+      "pct_over": 1.05,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 122
+      }
+    },
+    {
+      "symbol": "AETHER",
+      "setups": [
+        "orb"
+      ],
+      "price": 1628.3,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 8,
+      "or_high": 1624.1,
+      "or_low": 1577.0,
+      "pct_over": 0.26,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 30
+      }
+    },
+    {
+      "symbol": "AFCONS",
+      "setups": [
+        "orb"
+      ],
+      "price": 222.64,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 8,
+      "or_high": 222.01,
+      "or_low": 217.48,
+      "pct_over": 0.28,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 224
+      }
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "setups": [
+        "orb"
+      ],
+      "price": 1807.4,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 8,
+      "or_high": 1806.7,
+      "or_low": 1788.0,
+      "pct_over": 0.04,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 27
+      }
+    },
+    {
+      "symbol": "CUMMINSIND",
+      "setups": [
+        "orb"
+      ],
+      "price": 4112.4,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 8,
+      "or_high": 4102.4,
+      "or_low": 4038.0,
+      "pct_over": 0.24,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 12
+      }
+    },
+    {
+      "symbol": "PWL",
+      "setups": [
+        "orb"
+      ],
+      "price": 139.25,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 8,
+      "or_high": 138.85,
+      "or_low": 135.75,
+      "pct_over": 0.29,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 359
+      }
+    },
+    {
+      "symbol": "SCHNEIDER",
+      "setups": [
+        "orb"
+      ],
+      "price": 1049.7,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 8,
+      "or_high": 1048.4,
+      "or_low": 1021.8,
+      "pct_over": 0.12,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 47
+      }
+    },
+    {
+      "symbol": "BSOFT",
+      "setups": [
+        "orb"
+      ],
+      "price": 317.25,
+      "at": "10:05 AM",
+      "bar_start": "10:00",
+      "bar_index": 9,
+      "or_high": 315.5,
+      "or_low": 307.9,
+      "pct_over": 0.55,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 157
+      }
+    },
+    {
+      "symbol": "FIRSTCRY",
+      "setups": [
+        "orb"
+      ],
+      "price": 171.77,
+      "at": "10:05 AM",
+      "bar_start": "10:00",
+      "bar_index": 9,
+      "or_high": 171.63,
+      "or_low": 168.72,
+      "pct_over": 0.08,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 291
+      }
+    },
+    {
+      "symbol": "SIGNATURE",
+      "setups": [
+        "orb"
+      ],
+      "price": 865.75,
+      "at": "10:05 AM",
+      "bar_start": "10:00",
+      "bar_index": 9,
+      "or_high": 864.9,
+      "or_low": 855.2,
+      "pct_over": 0.1,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 57
+      }
+    },
+    {
+      "symbol": "WELSPUNLIV",
+      "setups": [
+        "orb"
+      ],
+      "price": 271.92,
+      "at": "10:05 AM",
+      "bar_start": "10:00",
+      "bar_index": 9,
+      "or_high": 271.48,
+      "or_low": 262.03,
+      "pct_over": 0.16,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 183
+      }
+    },
+    {
+      "symbol": "HCLTECH",
+      "setups": [
+        "orb"
+      ],
+      "price": 1367.7,
+      "at": "10:10 AM",
+      "bar_start": "10:05",
+      "bar_index": 10,
+      "or_high": 1364.9,
+      "or_low": 1351.1,
+      "pct_over": 0.21,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 36
+      }
+    },
+    {
+      "symbol": "PRIVISCL",
+      "setups": [
+        "orb"
+      ],
+      "price": 3692.6,
+      "at": "10:10 AM",
+      "bar_start": "10:05",
+      "bar_index": 10,
+      "or_high": 3660.9,
+      "or_low": 3550.4,
+      "pct_over": 0.87,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 13
+      }
+    },
+    {
+      "symbol": "ACMESOLAR",
+      "setups": [
+        "orb"
+      ],
+      "price": 414.65,
+      "at": "10:15 AM",
+      "bar_start": "10:10",
+      "bar_index": 11,
+      "or_high": 414.25,
+      "or_low": 406.2,
+      "pct_over": 0.1,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 120
+      }
+    },
+    {
+      "symbol": "GILLETTE",
+      "setups": [
+        "orb"
+      ],
+      "price": 7124.5,
+      "at": "10:15 AM",
+      "bar_start": "10:10",
+      "bar_index": 11,
+      "or_high": 7123.5,
+      "or_low": 7065.0,
+      "pct_over": 0.01,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 7
+      }
+    },
+    {
+      "symbol": "ITI",
+      "setups": [
+        "orb"
+      ],
+      "price": 270.17,
+      "at": "10:15 AM",
+      "bar_start": "10:10",
+      "bar_index": 11,
+      "or_high": 269.97,
+      "or_low": 248.5,
+      "pct_over": 0.07,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 185
+      }
+    },
+    {
+      "symbol": "ZENTEC",
+      "setups": [
+        "orb"
+      ],
+      "price": 1701.0,
+      "at": "10:15 AM",
+      "bar_start": "10:10",
+      "bar_index": 11,
+      "or_high": 1695.8,
+      "or_low": 1674.0,
+      "pct_over": 0.31,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 29
+      }
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "setups": [
+        "orb"
+      ],
+      "price": 381.45,
+      "at": "10:25 AM",
+      "bar_start": "10:20",
+      "bar_index": 13,
+      "or_high": 380.55,
+      "or_low": 371.05,
+      "pct_over": 0.24,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 131
+      }
+    },
+    {
+      "symbol": "M&MFIN",
+      "setups": [
+        "orb"
+      ],
+      "price": 291.65,
+      "at": "10:25 AM",
+      "bar_start": "10:20",
+      "bar_index": 13,
+      "or_high": 291.45,
+      "or_low": 287.4,
+      "pct_over": 0.07,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 171
+      }
+    },
+    {
+      "symbol": "PVRINOX",
+      "setups": [
+        "orb"
+      ],
+      "price": 1715.0,
+      "at": "10:25 AM",
+      "bar_start": "10:20",
+      "bar_index": 13,
+      "or_high": 1714.1,
+      "or_low": 1665.4,
+      "pct_over": 0.05,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 29
+      }
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "setups": [
+        "orb"
+      ],
+      "price": 4744.1,
+      "at": "10:25 AM",
+      "bar_start": "10:20",
+      "bar_index": 13,
+      "or_high": 4735.5,
+      "or_low": 4705.9,
+      "pct_over": 0.18,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 10
+      }
+    },
+    {
+      "symbol": "ENGINERSIN",
+      "setups": [
+        "orb"
+      ],
+      "price": 303.25,
+      "at": "10:30 AM",
+      "bar_start": "10:25",
+      "bar_index": 14,
+      "or_high": 302.45,
+      "or_low": 295.75,
+      "pct_over": 0.26,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 164
+      }
+    },
+    {
+      "symbol": "GRANULES",
+      "setups": [
+        "orb"
+      ],
+      "price": 827.0,
+      "at": "10:30 AM",
+      "bar_start": "10:25",
+      "bar_index": 14,
+      "or_high": 826.05,
+      "or_low": 815.2,
+      "pct_over": 0.12,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 60
+      }
+    },
+    {
+      "symbol": "IIFL",
+      "setups": [
+        "orb"
+      ],
+      "price": 622.85,
+      "at": "10:35 AM",
+      "bar_start": "10:30",
+      "bar_index": 15,
+      "or_high": 617.0,
+      "or_low": 604.55,
+      "pct_over": 0.95,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 80
+      }
+    },
+    {
+      "symbol": "RRKABEL",
+      "setups": [
+        "orb"
+      ],
+      "price": 1846.0,
+      "at": "10:40 AM",
+      "bar_start": "10:35",
+      "bar_index": 16,
+      "or_high": 1836.0,
+      "or_low": 1801.5,
+      "pct_over": 0.54,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 27
+      }
+    },
+    {
+      "symbol": "ICICIAMC",
+      "setups": [
+        "orb"
+      ],
+      "price": 2966.3,
+      "at": "11:00 AM",
+      "bar_start": "10:55",
+      "bar_index": 20,
+      "or_high": 2965.4,
+      "or_low": 2947.7,
+      "pct_over": 0.03,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 16
+      }
+    },
+    {
+      "symbol": "ZEEL",
+      "setups": [
+        "orb"
+      ],
+      "price": 71.92,
+      "at": "11:10 AM",
+      "bar_start": "11:05",
+      "bar_index": 22,
+      "or_high": 71.85,
+      "or_low": 70.8,
+      "pct_over": 0.1,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 695
+      }
+    },
+    {
+      "symbol": "ZYDUSWELL",
+      "setups": [
+        "orb"
+      ],
+      "price": 451.3,
+      "at": "11:10 AM",
+      "bar_start": "11:05",
+      "bar_index": 22,
+      "or_high": 450.65,
+      "or_low": 445.25,
+      "pct_over": 0.14,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 110
+      }
+    },
+    {
+      "symbol": "HINDZINC",
+      "setups": [
+        "orb"
+      ],
+      "price": 527.5,
+      "at": "11:15 AM",
+      "bar_start": "11:10",
+      "bar_index": 23,
+      "or_high": 526.2,
+      "or_low": 521.25,
+      "pct_over": 0.25,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 94
+      }
+    },
+    {
+      "symbol": "ACUTAAS",
+      "setups": [
+        "orb"
+      ],
+      "price": 3901.1,
+      "at": "11:20 AM",
+      "bar_start": "11:15",
+      "bar_index": 24,
+      "or_high": 3896.0,
+      "or_low": 3765.0,
+      "pct_over": 0.13,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 12
+      }
+    },
+    {
+      "symbol": "ANTHEM",
+      "setups": [
+        "orb"
+      ],
+      "price": 954.9,
+      "at": "11:20 AM",
+      "bar_start": "11:15",
+      "bar_index": 24,
+      "or_high": 954.15,
+      "or_low": 941.75,
+      "pct_over": 0.08,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 52
+      }
+    },
+    {
+      "symbol": "DLF",
+      "setups": [
+        "orb"
+      ],
+      "price": 793.2,
+      "at": "11:20 AM",
+      "bar_start": "11:15",
+      "bar_index": 24,
+      "or_high": 792.5,
+      "or_low": 785.0,
+      "pct_over": 0.09,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 63
+      }
+    },
+    {
+      "symbol": "ENRIN",
+      "setups": [
+        "orb"
+      ],
+      "price": 2959.8,
+      "at": "11:25 AM",
+      "bar_start": "11:20",
+      "bar_index": 25,
+      "or_high": 2958.5,
+      "or_low": 2908.9,
+      "pct_over": 0.04,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 16
+      }
+    },
+    {
+      "symbol": "LGEINDIA",
+      "setups": [
+        "orb"
+      ],
+      "price": 1770.3,
+      "at": "11:25 AM",
+      "bar_start": "11:20",
+      "bar_index": 25,
+      "or_high": 1764.0,
+      "or_low": 1740.0,
+      "pct_over": 0.36,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 28
+      }
+    },
+    {
+      "symbol": "ONESOURCE",
+      "setups": [
+        "orb"
+      ],
+      "price": 1615.3,
+      "at": "11:25 AM",
+      "bar_start": "11:20",
+      "bar_index": 25,
+      "or_high": 1615.0,
+      "or_low": 1595.6,
+      "pct_over": 0.02,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 30
+      }
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "setups": [
+        "orb"
+      ],
+      "price": 5573.5,
+      "at": "11:30 AM",
+      "bar_start": "11:25",
+      "bar_index": 26,
+      "or_high": 5564.0,
+      "or_low": 5482.0,
+      "pct_over": 0.17,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 8
+      }
+    },
+    {
+      "symbol": "CMPDI",
+      "setups": [
+        "orb"
+      ],
+      "price": 182.55,
+      "at": "11:35 AM",
+      "bar_start": "11:30",
+      "bar_index": 27,
+      "or_high": 181.99,
+      "or_low": 179.34,
+      "pct_over": 0.31,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 273
+      }
+    },
+    {
+      "symbol": "INTELLECT",
+      "setups": [
+        "orb"
+      ],
+      "price": 574.65,
+      "at": "11:35 AM",
+      "bar_start": "11:30",
+      "bar_index": 27,
+      "or_high": 570.75,
+      "or_low": 551.1,
+      "pct_over": 0.68,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 87
+      }
+    },
+    {
+      "symbol": "LINDEINDIA",
+      "setups": [
+        "orb"
+      ],
+      "price": 6696.0,
+      "at": "11:35 AM",
+      "bar_start": "11:30",
+      "bar_index": 27,
+      "or_high": 6627.5,
+      "or_low": 6577.0,
+      "pct_over": 1.03,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 7
+      }
+    },
+    {
+      "symbol": "SIEMENS",
+      "setups": [
+        "orb"
+      ],
+      "price": 3625.0,
+      "at": "11:35 AM",
+      "bar_start": "11:30",
+      "bar_index": 27,
+      "or_high": 3621.5,
+      "or_low": 3575.2,
+      "pct_over": 0.1,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 13
+      }
+    },
+    {
+      "symbol": "KEI",
+      "setups": [
+        "orb"
+      ],
+      "price": 3826.3,
+      "at": "11:40 AM",
+      "bar_start": "11:35",
+      "bar_index": 28,
+      "or_high": 3824.5,
+      "or_low": 3776.1,
+      "pct_over": 0.05,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 13
+      }
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "setups": [
+        "orb"
+      ],
+      "price": 1814.1,
+      "at": "11:45 AM",
+      "bar_start": "11:40",
+      "bar_index": 29,
+      "or_high": 1810.6,
+      "or_low": 1784.0,
+      "pct_over": 0.19,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 27
+      }
+    },
+    {
+      "symbol": "BALKRISIND",
+      "setups": [
+        "orb"
+      ],
+      "price": 2370.5,
+      "at": "11:45 AM",
+      "bar_start": "11:40",
+      "bar_index": 29,
+      "or_high": 2369.0,
+      "or_low": 2344.3,
+      "pct_over": 0.06,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 21
+      }
+    },
+    {
+      "symbol": "GRAPHITE",
+      "setups": [
+        "orb"
+      ],
+      "price": 777.45,
+      "at": "11:45 AM",
+      "bar_start": "11:40",
+      "bar_index": 29,
+      "or_high": 771.45,
+      "or_low": 760.2,
+      "pct_over": 0.78,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 64
+      }
+    },
+    {
+      "symbol": "CREDITACC",
+      "setups": [
+        "orb"
+      ],
+      "price": 990.4,
+      "at": "11:50 AM",
+      "bar_start": "11:45",
+      "bar_index": 30,
+      "or_high": 988.7,
+      "or_low": 979.2,
+      "pct_over": 0.17,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 50
+      }
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "setups": [
+        "orb"
+      ],
+      "price": 2322.8,
+      "at": "11:50 AM",
+      "bar_start": "11:45",
+      "bar_index": 30,
+      "or_high": 2319.1,
+      "or_low": 2297.0,
+      "pct_over": 0.16,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 21
+      }
+    },
+    {
+      "symbol": "DABUR",
+      "setups": [
+        "orb"
+      ],
+      "price": 399.2,
+      "at": "12:00 PM",
+      "bar_start": "11:55",
+      "bar_index": 32,
+      "or_high": 399.15,
+      "or_low": 394.0,
+      "pct_over": 0.01,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 125
+      }
+    },
+    {
+      "symbol": "JSWINFRA",
+      "setups": [
+        "orb"
+      ],
+      "price": 345.4,
+      "at": "12:05 PM",
+      "bar_start": "12:00",
+      "bar_index": 33,
+      "or_high": 343.3,
+      "or_low": 336.8,
+      "pct_over": 0.61,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 144
+      }
+    }
+  ],
+  "capital_inr": 50000.0,
+  "unaffordable_dropped": 0
+}

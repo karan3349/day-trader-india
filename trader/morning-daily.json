@@ -1,0 +1,1389 @@
+{
+  "created_by": "trader-scanner",
+  "created_at": "2026-11-23T06:38:46Z",
+  "mode": "daily",
+  "as_of": "2026-11-20 close",
+  "universe": 495,
+  "scanned": 205,
+  "failed": 0,
+  "source": "yahoo",
+  "filters": {
+    "min_price": 50.0,
+    "min_volume": 500000,
+    "affordable": true
+  },
+  "note": "A scan is a list of charts that match a rule, not a list of stocks to buy.",
+  "hits": [
+    {
+      "symbol": "HDFCBANK",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 846.0,
+      "close_date": "2026-11-20",
+      "rsi": 77.8,
+      "volume": 35170395,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 59
+      }
+    },
+    {
+      "symbol": "TATASTEEL",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 178.0,
+      "close_date": "2026-11-20",
+      "rsi": 47.2,
+      "volume": 102975800,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 280
+      }
+    },
+    {
+      "symbol": "ICICIBANK",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 1640.0,
+      "close_date": "2026-11-20",
+      "rsi": 80.9,
+      "volume": 8231116,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 30
+      }
+    },
+    {
+      "symbol": "MARUTI",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 14011.0,
+      "close_date": "2026-11-20",
+      "rsi": 75.8,
+      "volume": 874207,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 3
+      }
+    },
+    {
+      "symbol": "GROWW",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 224.57,
+      "close_date": "2026-11-20",
+      "rsi": 65.3,
+      "volume": 52840582,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 222
+      }
+    },
+    {
+      "symbol": "AXISBANK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 1446.0,
+      "close_date": "2026-11-20",
+      "rsi": 78.2,
+      "volume": 7396519,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 34
+      }
+    },
+    {
+      "symbol": "SBIN",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 1165.1,
+      "close_date": "2026-11-20",
+      "rsi": 82.1,
+      "volume": 8610721,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 42
+      }
+    },
+    {
+      "symbol": "RELIANCE",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 1377.5,
+      "close_date": "2026-11-20",
+      "rsi": 75.0,
+      "volume": 6716109,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 36
+      }
+    },
+    {
+      "symbol": "DIVISLAB",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 11180.5,
+      "close_date": "2026-11-20",
+      "rsi": 68.5,
+      "volume": 742925,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 4
+      }
+    },
+    {
+      "symbol": "ITI",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 245.72,
+      "close_date": "2026-11-20",
+      "rsi": 49.1,
+      "volume": 31949953,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 203
+      }
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 1122.0,
+      "close_date": "2026-11-20",
+      "rsi": 67.7,
+      "volume": 5935468,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 44
+      }
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 515.8,
+      "close_date": "2026-11-20",
+      "rsi": 80.9,
+      "volume": 12604229,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 96
+      }
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 972.0,
+      "close_date": "2026-11-20",
+      "rsi": 55.6,
+      "volume": 6657970,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 51
+      }
+    },
+    {
+      "symbol": "HINDALCO",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 929.5,
+      "close_date": "2026-11-20",
+      "rsi": 50.5,
+      "volume": 6442310,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 53
+      }
+    },
+    {
+      "symbol": "BSE",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 3781.0,
+      "close_date": "2026-11-20",
+      "rsi": 60.5,
+      "volume": 1468210,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 13
+      }
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 2161.7,
+      "close_date": "2026-11-20",
+      "rsi": 71.6,
+      "volume": 2308024,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 23
+      }
+    },
+    {
+      "symbol": "M&M",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 3545.0,
+      "close_date": "2026-11-20",
+      "rsi": 73.9,
+      "volume": 1390730,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 14
+      }
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 9200.0,
+      "close_date": "2026-11-20",
+      "rsi": 70.5,
+      "volume": 532045,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 5
+      }
+    },
+    {
+      "symbol": "PERSISTENT",
+      "setups": [
+        "breakout_20d",
+        "reclaim_ma20"
+      ],
+      "price": 6124.0,
+      "close_date": "2026-11-20",
+      "rsi": 62.0,
+      "volume": 720772,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 8
+      }
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 211.95,
+      "close_date": "2026-11-20",
+      "rsi": 64.3,
+      "volume": 20031093,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 235
+      }
+    },
+    {
+      "symbol": "CANBK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 138.92,
+      "close_date": "2026-11-20",
+      "rsi": 73.1,
+      "volume": 24548197,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 359
+      }
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 373.5,
+      "close_date": "2026-11-20",
+      "rsi": 70.0,
+      "volume": 8860746,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 133
+      }
+    },
+    {
+      "symbol": "UNIONBANK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 218.85,
+      "close_date": "2026-11-20",
+      "rsi": 82.5,
+      "volume": 14974179,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 228
+      }
+    },
+    {
+      "symbol": "PNB",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 155.33,
+      "close_date": "2026-11-20",
+      "rsi": 86.9,
+      "volume": 19364163,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 321
+      }
+    },
+    {
+      "symbol": "MEESHO",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 259.92,
+      "close_date": "2026-11-20",
+      "rsi": 70.4,
+      "volume": 11294186,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 192
+      }
+    },
+    {
+      "symbol": "BANKBARODA",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 287.0,
+      "close_date": "2026-11-20",
+      "rsi": 78.6,
+      "volume": 9849673,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 174
+      }
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 1003.0,
+      "close_date": "2026-11-20",
+      "rsi": 69.7,
+      "volume": 2811416,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 49
+      }
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 400.0,
+      "close_date": "2026-11-20",
+      "rsi": 64.5,
+      "volume": 6202172,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 125
+      }
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 87.26,
+      "close_date": "2026-11-20",
+      "rsi": 70.0,
+      "volume": 27791844,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 573
+      }
+    },
+    {
+      "symbol": "LICI",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 410.7,
+      "close_date": "2026-11-20",
+      "rsi": 59.9,
+      "volume": 5774574,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 121
+      }
+    },
+    {
+      "symbol": "CUPID",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 365.65,
+      "close_date": "2026-11-20",
+      "rsi": 60.9,
+      "volume": 5584152,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 136
+      }
+    },
+    {
+      "symbol": "WELSPUNLIV",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 268.78,
+      "close_date": "2026-11-20",
+      "rsi": 63.6,
+      "volume": 7467595,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 186
+      }
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 1874.6,
+      "close_date": "2026-11-20",
+      "rsi": 71.6,
+      "volume": 1057178,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 26
+      }
+    },
+    {
+      "symbol": "MAHABANK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 99.45,
+      "close_date": "2026-11-20",
+      "rsi": 79.1,
+      "volume": 19898685,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 502
+      }
+    },
+    {
+      "symbol": "LENSKART",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 744.35,
+      "close_date": "2026-11-20",
+      "rsi": 68.0,
+      "volume": 2514588,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 67
+      }
+    },
+    {
+      "symbol": "BANKINDIA",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 164.7,
+      "close_date": "2026-11-20",
+      "rsi": 76.9,
+      "volume": 10781723,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 303
+      }
+    },
+    {
+      "symbol": "POWERGRID",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 269.0,
+      "close_date": "2026-11-20",
+      "rsi": 60.8,
+      "volume": 6494422,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 185
+      }
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 1081.0,
+      "close_date": "2026-11-20",
+      "rsi": 79.2,
+      "volume": 1599720,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 46
+      }
+    },
+    {
+      "symbol": "PRESTIGE",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 1680.0,
+      "close_date": "2026-11-20",
+      "rsi": 63.0,
+      "volume": 955443,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 29
+      }
+    },
+    {
+      "symbol": "PIDILITIND",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 1620.0,
+      "close_date": "2026-11-20",
+      "rsi": 64.2,
+      "volume": 984492,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 30
+      }
+    },
+    {
+      "symbol": "ATHERENERG",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 1935.4,
+      "close_date": "2026-11-20",
+      "rsi": 71.1,
+      "volume": 713807,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 25
+      }
+    },
+    {
+      "symbol": "INDHOTEL",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 912.0,
+      "close_date": "2026-11-20",
+      "rsi": 71.4,
+      "volume": 1469863,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 54
+      }
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 163.35,
+      "close_date": "2026-11-20",
+      "rsi": 54.3,
+      "volume": 7969950,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 306
+      }
+    },
+    {
+      "symbol": "RBLBANK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 398.3,
+      "close_date": "2026-11-20",
+      "rsi": 61.5,
+      "volume": 3214350,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 125
+      }
+    },
+    {
+      "symbol": "CUB",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 248.8,
+      "close_date": "2026-11-20",
+      "rsi": 67.7,
+      "volume": 5009562,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 200
+      }
+    },
+    {
+      "symbol": "PWL",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 136.6,
+      "close_date": "2026-11-20",
+      "rsi": 58.6,
+      "volume": 9030091,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 366
+      }
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 1892.0,
+      "close_date": "2026-11-20",
+      "rsi": 64.7,
+      "volume": 627786,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 26
+      }
+    },
+    {
+      "symbol": "ANGELONE",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 348.3,
+      "close_date": "2026-11-20",
+      "rsi": 66.9,
+      "volume": 3367285,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 143
+      }
+    },
+    {
+      "symbol": "CDSL",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 1430.0,
+      "close_date": "2026-11-20",
+      "rsi": 65.5,
+      "volume": 820086,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 34
+      }
+    },
+    {
+      "symbol": "IREDA",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 131.7,
+      "close_date": "2026-11-20",
+      "rsi": 77.2,
+      "volume": 8901241,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 379
+      }
+    },
+    {
+      "symbol": "PVRINOX",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 1652.2,
+      "close_date": "2026-11-20",
+      "rsi": 66.7,
+      "volume": 682693,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 30
+      }
+    },
+    {
+      "symbol": "IOC",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 150.5,
+      "close_date": "2026-11-20",
+      "rsi": 70.9,
+      "volume": 7378148,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 332
+      }
+    },
+    {
+      "symbol": "ECLERX",
+      "setups": [
+        "oversold"
+      ],
+      "price": 1454.1,
+      "close_date": "2026-11-20",
+      "rsi": 27.0,
+      "volume": 747632,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 34
+      }
+    },
+    {
+      "symbol": "DELHIVERY",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 458.9,
+      "close_date": "2026-11-20",
+      "rsi": 67.4,
+      "volume": 2283475,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 108
+      }
+    },
+    {
+      "symbol": "MOTILALOFS",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 1205.65,
+      "close_date": "2026-11-20",
+      "rsi": 67.2,
+      "volume": 834986,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 41
+      }
+    },
+    {
+      "symbol": "DLF",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 785.0,
+      "close_date": "2026-11-20",
+      "rsi": 73.5,
+      "volume": 1270011,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 63
+      }
+    },
+    {
+      "symbol": "TMCV",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 456.75,
+      "close_date": "2026-11-20",
+      "rsi": 62.9,
+      "volume": 2166687,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 109
+      }
+    },
+    {
+      "symbol": "MARICO",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 917.0,
+      "close_date": "2026-11-20",
+      "rsi": 67.6,
+      "volume": 1069821,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 54
+      }
+    },
+    {
+      "symbol": "GRANULES",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 822.65,
+      "close_date": "2026-11-20",
+      "rsi": 51.9,
+      "volume": 1107115,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 60
+      }
+    },
+    {
+      "symbol": "ASTERDM",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 779.3,
+      "close_date": "2026-11-20",
+      "rsi": 67.6,
+      "volume": 1138211,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 64
+      }
+    },
+    {
+      "symbol": "INTELLECT",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 549.0,
+      "close_date": "2026-11-20",
+      "rsi": 46.8,
+      "volume": 1395989,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 91
+      }
+    },
+    {
+      "symbol": "HINDPETRO",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 396.35,
+      "close_date": "2026-11-20",
+      "rsi": 65.8,
+      "volume": 1929785,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 126
+      }
+    },
+    {
+      "symbol": "UPL",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 571.95,
+      "close_date": "2026-11-20",
+      "rsi": 63.7,
+      "volume": 1160898,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 87
+      }
+    },
+    {
+      "symbol": "INDIANB",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 950.0,
+      "close_date": "2026-11-20",
+      "rsi": 72.3,
+      "volume": 691048,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 52
+      }
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 588.65,
+      "close_date": "2026-11-20",
+      "rsi": 62.2,
+      "volume": 1111804,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 84
+      }
+    },
+    {
+      "symbol": "LODHA",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 1218.7,
+      "close_date": "2026-11-20",
+      "rsi": 63.5,
+      "volume": 520279,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 41
+      }
+    },
+    {
+      "symbol": "TATATECH",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 727.9,
+      "close_date": "2026-11-20",
+      "rsi": 63.3,
+      "volume": 853774,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 68
+      }
+    },
+    {
+      "symbol": "IEX",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 113.15,
+      "close_date": "2026-11-20",
+      "rsi": 54.8,
+      "volume": 5476141,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 441
+      }
+    },
+    {
+      "symbol": "LTF",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 272.1,
+      "close_date": "2026-11-20",
+      "rsi": 52.2,
+      "volume": 2190138,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 183
+      }
+    },
+    {
+      "symbol": "PGEL",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 588.7,
+      "close_date": "2026-11-20",
+      "rsi": 65.0,
+      "volume": 987684,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 84
+      }
+    },
+    {
+      "symbol": "CREDITACC",
+      "setups": [
+        "oversold_bounce"
+      ],
+      "price": 981.7,
+      "close_date": "2026-11-20",
+      "rsi": 31.5,
+      "volume": 575444,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 50
+      }
+    },
+    {
+      "symbol": "EXIDEIND",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 408.55,
+      "close_date": "2026-11-20",
+      "rsi": 63.3,
+      "volume": 1376048,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 122
+      }
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 614.9,
+      "close_date": "2026-11-20",
+      "rsi": 71.9,
+      "volume": 900643,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 81
+      }
+    },
+    {
+      "symbol": "IRFC",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 83.74,
+      "close_date": "2026-11-20",
+      "rsi": 58.4,
+      "volume": 5993671,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 597
+      }
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 423.0,
+      "close_date": "2026-11-20",
+      "rsi": 68.5,
+      "volume": 1145143,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 118
+      }
+    },
+    {
+      "symbol": "POONAWALLA",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 518.4,
+      "close_date": "2026-11-20",
+      "rsi": 71.7,
+      "volume": 925792,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 96
+      }
+    },
+    {
+      "symbol": "SYNGENE",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 451.7,
+      "close_date": "2026-11-20",
+      "rsi": 68.2,
+      "volume": 962668,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 110
+      }
+    },
+    {
+      "symbol": "FORTIS",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 825.0,
+      "close_date": "2026-11-20",
+      "rsi": 60.1,
+      "volume": 518551,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 60
+      }
+    },
+    {
+      "symbol": "SCI",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 257.03,
+      "close_date": "2026-11-20",
+      "rsi": 45.7,
+      "volume": 1450294,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 194
+      }
+    },
+    {
+      "symbol": "PETRONET",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 329.15,
+      "close_date": "2026-11-20",
+      "rsi": 65.5,
+      "volume": 1105100,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 151
+      }
+    },
+    {
+      "symbol": "LEMONTREE",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 127.54,
+      "close_date": "2026-11-20",
+      "rsi": 74.5,
+      "volume": 2725779,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 392
+      }
+    },
+    {
+      "symbol": "ICICILIFE",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 462.0,
+      "close_date": "2026-11-20",
+      "rsi": 58.7,
+      "volume": 747178,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 108
+      }
+    },
+    {
+      "symbol": "GMRAIRPORT",
+      "setups": [
+        "breakout_20d",
+        "bull_flag"
+      ],
+      "price": 105.0,
+      "close_date": "2026-11-20",
+      "rsi": 70.0,
+      "volume": 3077308,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 476
+      }
+    },
+    {
+      "symbol": "GAIL",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 191.44,
+      "close_date": "2026-11-20",
+      "rsi": 71.4,
+      "volume": 1680346,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 261
+      }
+    },
+    {
+      "symbol": "ITCHOTELS",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 184.25,
+      "close_date": "2026-11-20",
+      "rsi": 69.2,
+      "volume": 1723134,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 271
+      }
+    },
+    {
+      "symbol": "PATANJALI",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 404.2,
+      "close_date": "2026-11-20",
+      "rsi": 57.3,
+      "volume": 753297,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 123
+      }
+    },
+    {
+      "symbol": "CROMPTON",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 223.4,
+      "close_date": "2026-11-20",
+      "rsi": 61.0,
+      "volume": 1358357,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 223
+      }
+    },
+    {
+      "symbol": "TENNIND",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 454.95,
+      "close_date": "2026-11-20",
+      "rsi": 50.8,
+      "volume": 651379,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 109
+      }
+    },
+    {
+      "symbol": "HUDCO",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 162.91,
+      "close_date": "2026-11-20",
+      "rsi": 52.4,
+      "volume": 1654388,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 306
+      }
+    },
+    {
+      "symbol": "CESC",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 127.69,
+      "close_date": "2026-11-20",
+      "rsi": 45.8,
+      "volume": 2063458,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 391
+      }
+    },
+    {
+      "symbol": "EIHOTEL",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 334.15,
+      "close_date": "2026-11-20",
+      "rsi": 70.5,
+      "volume": 710442,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 149
+      }
+    },
+    {
+      "symbol": "NHPC",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 76.61,
+      "close_date": "2026-11-20",
+      "rsi": 52.2,
+      "volume": 2969779,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 652
+      }
+    },
+    {
+      "symbol": "J&KBANK",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 149.73,
+      "close_date": "2026-11-20",
+      "rsi": 69.8,
+      "volume": 1486504,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 333
+      }
+    },
+    {
+      "symbol": "GPIL",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 226.69,
+      "close_date": "2026-11-20",
+      "rsi": 64.6,
+      "volume": 969671,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 220
+      }
+    },
+    {
+      "symbol": "IRCON",
+      "setups": [
+        "bull_flag"
+      ],
+      "price": 108.95,
+      "close_date": "2026-11-20",
+      "rsi": 53.6,
+      "volume": 831117,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 458
+      }
+    },
+    {
+      "symbol": "IGL",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 154.79,
+      "close_date": "2026-11-20",
+      "rsi": 68.9,
+      "volume": 532940,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 323
+      }
+    },
+    {
+      "symbol": "NTPCGREEN",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 83.27,
+      "close_date": "2026-11-20",
+      "rsi": 44.4,
+      "volume": 897491,
+      "afford": {
+        "capital_inr": 50000.0,
+        "shares": 600
+      }
+    }
+  ],
+  "capital_inr": 50000.0,
+  "unaffordable_dropped": 0
+}

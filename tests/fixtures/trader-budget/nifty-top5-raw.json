@@ -1,0 +1,11 @@
+{
+  "source": "Illustrative Nifty 50 top-5 raw weights (round numbers for the test, not live index data)",
+  "as_of": "2026-11-02",
+  "weights": [
+    {"ticker": "HDFCBANK", "name": "HDFC Bank", "weight": 22.04},
+    {"ticker": "RELIANCE", "name": "Reliance Industries", "weight": 17.14},
+    {"ticker": "ICICIBANK", "name": "ICICI Bank", "weight": 12.62},
+    {"ticker": "INFY", "name": "Infosys", "weight": 10.86},
+    {"ticker": "TCS", "name": "Tata Consultancy Services", "weight": 9.20}
+  ]
+}

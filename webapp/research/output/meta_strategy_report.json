@@ -1,0 +1,392 @@
+{
+  "data": {
+    "bad_ohlc": 0,
+    "first_day": "2024-11-27",
+    "index_bars": 494,
+    "last_day": "2026-11-26",
+    "missing_vs_nifty_pct": 0.0,
+    "stocks": 495,
+    "weekend_bars": 456
+  },
+  "fingerprint": "e38c6a052e162c23",
+  "lookahead_check": {
+    "note": "features of the first four strategies use the same causal arrays as ml_meta_label; past success is brute-force verified above"
+  },
+  "not_tested": {
+    "MEAN_REVERSION_SELL": "short selling is excluded by the user's profile",
+    "NEWS_EFFECT": "no historical news record to test against",
+    "ORB": "needs intraday history; Yahoo keeps about 60 days of 5-minute bars"
+  },
+  "oos": {
+    "all": {
+      "avg_R": -0.1052,
+      "max_drawdown_R": 2949.0,
+      "n": 20195,
+      "profit_factor": 0.82,
+      "total_R": -2123.6,
+      "win_pct": 39.0
+    },
+    "first_day": "2025-10-30",
+    "last_day": "2026-11-11",
+    "signals": 20195
+  },
+  "past_success_check": {
+    "max_abs_diff": 9.992007221626409e-16,
+    "samples": 300
+  },
+  "seed": 7,
+  "signals_total": 35050,
+  "step1_each_strategy_alone": {
+    "BREAKOUT20": {
+      "avg_R": -0.0695,
+      "ci95": [
+        -0.1536,
+        0.0148
+      ],
+      "days": 252,
+      "max_drawdown_R": 520.3,
+      "n": 4547,
+      "net_at_cost": {
+        "0.0": -0.0244,
+        "0.2": -0.0695,
+        "0.4": -0.1146,
+        "0.6": -0.1597
+      },
+      "profit_factor": 0.88,
+      "total_R": -315.9,
+      "win_pct": 39.9
+    },
+    "MOMENTUM": {
+      "avg_R": 0.0111,
+      "ci95": [
+        -0.0562,
+        0.0779
+      ],
+      "days": 177,
+      "max_drawdown_R": 413.0,
+      "n": 7372,
+      "net_at_cost": {
+        "0.0": 0.0489,
+        "0.2": 0.0111,
+        "0.4": -0.0267,
+        "0.6": -0.0646
+      },
+      "profit_factor": 1.02,
+      "total_R": 81.7,
+      "win_pct": 44.0
+    },
+    "OVERSOLD_BOUNCE": {
+      "avg_R": -0.0413,
+      "ci95": [
+        -0.2078,
+        0.1319
+      ],
+      "days": 232,
+      "max_drawdown_R": 456.7,
+      "n": 2959,
+      "net_at_cost": {
+        "0.0": 0.0028,
+        "0.2": -0.0413,
+        "0.4": -0.0853,
+        "0.6": -0.1294
+      },
+      "profit_factor": 0.93,
+      "total_R": -122.1,
+      "win_pct": 39.8
+    },
+    "PULLBACK": {
+      "avg_R": 0.0261,
+      "ci95": [
+        -0.4037,
+        0.4676
+      ],
+      "days": 27,
+      "max_drawdown_R": 5.6,
+      "n": 31,
+      "net_at_cost": {
+        "0.0": 0.0594,
+        "0.2": 0.0261,
+        "0.4": -0.0071,
+        "0.6": -0.0404
+      },
+      "profit_factor": 1.06,
+      "total_R": 0.8,
+      "win_pct": 41.9
+    },
+    "RULE_SCORE": {
+      "avg_R": -0.3345,
+      "ci95": [
+        -0.4442,
+        -0.2196
+      ],
+      "days": 117,
+      "max_drawdown_R": 1789.5,
+      "n": 5286,
+      "net_at_cost": {
+        "0.0": -0.2885,
+        "0.2": -0.3345,
+        "0.4": -0.3804,
+        "0.6": -0.4264
+      },
+      "profit_factor": 0.51,
+      "total_R": -1768.1,
+      "win_pct": 30.9
+    }
+  },
+  "step1_verdict": {
+    "reading": "A meta layer cannot create an edge. If this list is empty, step 2 can only filter noise.",
+    "strategies_with_positive_net_edge_and_ci_above_zero": []
+  },
+  "step2_models": {
+    "gradient_boosting": {
+      "auc_by_fold": [
+        0.582,
+        0.464,
+        0.488,
+        0.501
+      ],
+      "buckets": {
+        "REJECT": {
+          "avg_R": -0.1662,
+          "max_drawdown_R": 1490.3,
+          "n": 8045,
+          "profit_factor": 0.72,
+          "total_R": -1337.4,
+          "win_pct": 37.1
+        },
+        "TRADE": {
+          "avg_R": -0.0004,
+          "max_drawdown_R": 799.8,
+          "n": 5695,
+          "profit_factor": 1.0,
+          "total_R": -2.3,
+          "win_pct": 42.4
+        },
+        "WAIT": {
+          "avg_R": -0.1214,
+          "max_drawdown_R": 900.2,
+          "n": 6455,
+          "profit_factor": 0.78,
+          "total_R": -783.8,
+          "win_pct": 38.4
+        }
+      },
+      "cost_sensitivity": {
+        "0.0": {
+          "all": -0.0627,
+          "trade": 0.0401
+        },
+        "0.2": {
+          "all": -0.1052,
+          "trade": -0.0004
+        },
+        "0.4": {
+          "all": -0.1477,
+          "trade": -0.0409
+        },
+        "0.6": {
+          "all": -0.1901,
+          "trade": -0.0814
+        }
+      },
+      "folds": [
+        {
+          "all_rule_avg_R": -0.2615,
+          "avg_R": 0.1354,
+          "fold": 0,
+          "n": 1154,
+          "random_mean_avg_R": -0.2615
+        },
+        {
+          "all_rule_avg_R": -0.0691,
+          "avg_R": -0.0979,
+          "fold": 1,
+          "n": 2290,
+          "random_mean_avg_R": -0.0691
+        },
+        {
+          "all_rule_avg_R": -0.0434,
+          "avg_R": -0.1002,
+          "fold": 2,
+          "n": 706,
+          "random_mean_avg_R": -0.0434
+        },
+        {
+          "all_rule_avg_R": -0.023,
+          "avg_R": 0.0883,
+          "fold": 3,
+          "n": 1545,
+          "random_mean_avg_R": -0.023
+        }
+      ],
+      "monotonic_trade_wait_reject": true,
+      "p_perm": 0.0005,
+      "random_mean_avg_R": -0.1051,
+      "selected": {
+        "avg_R": -0.0004,
+        "max_drawdown_R": 799.8,
+        "n": 5695,
+        "profit_factor": 1.0,
+        "total_R": -2.3,
+        "win_pct": 42.4
+      },
+      "trade_ci95": [
+        -0.1402,
+        0.126
+      ],
+      "trade_days": 219,
+      "verdict": "NO EDGE",
+      "verdict_why": "net expectancy is -0.000 R per trade after costs, so it loses money (improvement over random 0.105 R, p=0.001)"
+    },
+    "logistic": {
+      "auc_by_fold": [
+        0.54,
+        0.49,
+        0.564,
+        0.551
+      ],
+      "buckets": {
+        "REJECT": {
+          "avg_R": -0.274,
+          "max_drawdown_R": 1853.4,
+          "n": 6620,
+          "profit_factor": 0.57,
+          "total_R": -1813.6,
+          "win_pct": 32.8
+        },
+        "TRADE": {
+          "avg_R": -0.0811,
+          "max_drawdown_R": 1167.8,
+          "n": 5937,
+          "profit_factor": 0.86,
+          "total_R": -481.3,
+          "win_pct": 39.0
+        },
+        "WAIT": {
+          "avg_R": 0.0224,
+          "max_drawdown_R": 538.0,
+          "n": 7638,
+          "profit_factor": 1.04,
+          "total_R": 171.3,
+          "win_pct": 44.4
+        }
+      },
+      "cost_sensitivity": {
+        "0.0": {
+          "all": -0.0627,
+          "trade": -0.0423
+        },
+        "0.2": {
+          "all": -0.1052,
+          "trade": -0.0811
+        },
+        "0.4": {
+          "all": -0.1477,
+          "trade": -0.1198
+        },
+        "0.6": {
+          "all": -0.1901,
+          "trade": -0.1586
+        }
+      },
+      "folds": [
+        {
+          "all_rule_avg_R": -0.2615,
+          "avg_R": -0.2062,
+          "fold": 0,
+          "n": 2351,
+          "random_mean_avg_R": -0.2615
+        },
+        {
+          "all_rule_avg_R": -0.0691,
+          "avg_R": -0.1896,
+          "fold": 1,
+          "n": 2077,
+          "random_mean_avg_R": -0.0691
+        },
+        {
+          "all_rule_avg_R": -0.0434,
+          "avg_R": 0.0643,
+          "fold": 2,
+          "n": 489,
+          "random_mean_avg_R": -0.0434
+        },
+        {
+          "all_rule_avg_R": -0.023,
+          "avg_R": 0.3587,
+          "fold": 3,
+          "n": 1020,
+          "random_mean_avg_R": -0.023
+        }
+      ],
+      "monotonic_trade_wait_reject": false,
+      "p_perm": 0.0365,
+      "random_mean_avg_R": -0.1046,
+      "selected": {
+        "avg_R": -0.0811,
+        "max_drawdown_R": 1167.8,
+        "n": 5937,
+        "profit_factor": 0.86,
+        "total_R": -481.3,
+        "win_pct": 39.0
+      },
+      "trade_ci95": [
+        -0.194,
+        0.0412
+      ],
+      "trade_days": 212,
+      "verdict": "NO EDGE",
+      "verdict_why": "net expectancy is -0.081 R per trade after costs, so it loses money (improvement over random 0.023 R, p=0.036)"
+    }
+  },
+  "step3_strategy_selection_by_past_success": {
+    "chosen_mix_days": {
+      "BREAKOUT20": 2,
+      "MOMENTUM": 25,
+      "OVERSOLD_BOUNCE": 208,
+      "PULLBACK": 19,
+      "RULE_SCORE": 0
+    },
+    "ci95": [
+      -0.0934,
+      0.165
+    ],
+    "cost_sensitivity": {
+      "0.0": 0.0732,
+      "0.2": 0.0315,
+      "0.4": -0.0102,
+      "0.6": -0.0518
+    },
+    "days": 254,
+    "metrics": {
+      "avg_R": 0.0315,
+      "max_drawdown_R": 337.4,
+      "n": 3579,
+      "profit_factor": 1.06,
+      "total_R": 112.8,
+      "win_pct": 43.1
+    },
+    "p_perm": 0.0005,
+    "pool_mean_avg_R": -0.1052,
+    "random_mean_avg_R": -0.105,
+    "signals": 3579,
+    "verdict": "INCONCLUSIVE",
+    "why": "net average 0.032 R is positive but its 95% interval [-0.0934, 0.165] includes zero, or costs at 0.4% erase it, or fewer than 20 days"
+  },
+  "strategies": [
+    "RULE_SCORE",
+    "BREAKOUT20",
+    "MOMENTUM",
+    "PULLBACK",
+    "OVERSOLD_BOUNCE"
+  ],
+  "verdict": {
+    "by_model": {
+      "gradient_boosting": "NO EDGE",
+      "logistic": "NO EDGE"
+    },
+    "overall": "NO EDGE",
+    "reading": "Add a TRADE / WAIT / REJECT layer to the app only if the overall verdict is EDGE and holds on newer data.",
+    "selection": "INCONCLUSIVE"
+  }
+}

@@ -1,0 +1,178 @@
+[
+ {
+  "token": "2885",
+  "symbol": "RELIANCE-EQ",
+  "name": "RELIANCE",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "1594",
+  "symbol": "INFY-EQ",
+  "name": "INFY",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "11536",
+  "symbol": "TCS-EQ",
+  "name": "TCS",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "3045",
+  "symbol": "SBIN-EQ",
+  "name": "SBIN",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "1660",
+  "symbol": "ITC-EQ",
+  "name": "ITC",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "1333",
+  "symbol": "HDFCBANK-EQ",
+  "name": "HDFCBANK",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "2031",
+  "symbol": "M&M-EQ",
+  "name": "M&M",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "16669",
+  "symbol": "BAJAJ-AUTO-EQ",
+  "name": "BAJAJ-AUTO",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "500325",
+  "symbol": "RELIANCE-EQ",
+  "name": "RELIANCE",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "BSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "2885",
+  "symbol": "RELIANCE-BE",
+  "name": "RELIANCE",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "52001",
+  "symbol": "RELIANCE23NOV26FUT",
+  "name": "RELIANCE",
+  "expiry": "23NOV2026",
+  "strike": "-1.000000",
+  "lotsize": "500",
+  "instrumenttype": "FUTSTK",
+  "exch_seg": "NFO",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "52002",
+  "symbol": "RELIANCE23NOV261300CE",
+  "name": "RELIANCE",
+  "expiry": "23NOV2026",
+  "strike": "130000.000000",
+  "lotsize": "500",
+  "instrumenttype": "OPTSTK",
+  "exch_seg": "NFO",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "52003",
+  "symbol": "RELIANCE23NOV261300PE",
+  "name": "RELIANCE",
+  "expiry": "23NOV2026",
+  "strike": "130000.000000",
+  "lotsize": "500",
+  "instrumenttype": "OPTSTK",
+  "exch_seg": "NFO",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "52004",
+  "symbol": "RELIANCE29DEC261300CE",
+  "name": "RELIANCE",
+  "expiry": "29DEC2026",
+  "strike": "130000.000000",
+  "lotsize": "500",
+  "instrumenttype": "OPTSTK",
+  "exch_seg": "NFO",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "52005",
+  "symbol": "SBIN23NOV26FUT",
+  "name": "SBIN",
+  "expiry": "23NOV2026",
+  "strike": "-1.000000",
+  "lotsize": "750",
+  "instrumenttype": "FUTSTK",
+  "exch_seg": "NFO",
+  "tick_size": "5.000000"
+ },
+ {
+  "token": "99999",
+  "symbol": "NIFTY",
+  "name": "NIFTY",
+  "expiry": "",
+  "strike": "-1.000000",
+  "lotsize": "1",
+  "instrumenttype": "AMXIDX",
+  "exch_seg": "NSE",
+  "tick_size": "5.000000"
+ }
+]

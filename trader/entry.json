@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "MEESHO.NS",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-11-23",
+  "status": "triggered",
+  "time": "9:50 AM",
+  "bar_start": "09:45",
+  "bar_index": 6,
+  "price": 264.75,
+  "level": 264.0,
+  "interval": "5m",
+  "opening_range": {
+    "high": 264.0,
+    "low": 260.0,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-11-23T06:41:22Z",
+  "reason": "the 9:45 bar closed above the range high"
+}

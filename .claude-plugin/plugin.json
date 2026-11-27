@@ -1,20 +1,19 @@
 {
   "name": "day-trader-skill",
-  "description": "11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.",
-  "version": "2.0.0",
+  "description": "11 Claude skills for day trading the Indian market (NSE): scan Nifty 500 charts, time every entry and exit, size to your budget, and replay every outcome before you risk a rupee.",
+  "version": "3.0.0-india",
   "author": {
     "name": "Jake Schincariol",
     "url": "https://opusjake.ai"
   },
-  "homepage": "https://github.com/Jakeschincariol/day-trader-skill",
-  "repository": "https://github.com/Jakeschincariol/day-trader-skill",
   "license": "MIT",
   "keywords": [
     "claude-code",
     "claude-skills",
     "day-trading",
-    "stock-market",
-    "backtesting",
+    "nse",
+    "india",
+    "angel-one",
     "opening-range-breakout",
     "paper-trading"
   ],

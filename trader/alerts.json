@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "id": "sbin-below-1095",
+      "symbol": "SBIN",
+      "type": "below",
+      "price": 1095.0
+    },
+    {
+      "id": "icicibank-below-1590",
+      "symbol": "ICICIBANK",
+      "type": "below",
+      "price": 1590.0
+    }
+  ]
+}

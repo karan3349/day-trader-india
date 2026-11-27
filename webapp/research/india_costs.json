@@ -1,0 +1,26 @@
+{
+  "verified_on": "2026-11-27",
+  "how_verified": "Web search results quoting Zerodha's published charges page and a mirror of the NSE circular on transaction charges. Secondary sources, with conflicting older figures noted below. Check your own contract note before relying on any number.",
+  "segment": "equity delivery (carry, held more than one day), individual investor",
+  "brokerage_per_order_inr": 0.0,
+  "brokerage_note": "Zerodha lists zero brokerage on equity delivery for individuals. Other brokers differ; edit this value for yours.",
+  "stt_buy_pct": 0.1,
+  "stt_sell_pct": 0.1,
+  "stamp_duty_buy_pct": 0.015,
+  "exchange_txn_pct_per_side": 0.00307,
+  "exchange_txn_note": "NSE cash segment Rs 3.07 per lakh from 1 March 2026. Older figure 0.00297% (from 1 Oct 2024); the rate has changed more than once.",
+  "sebi_pct_per_side": 0.0001,
+  "sebi_note": "Rs 10 per crore, plus GST. One older source says Rs 5 per crore.",
+  "gst_pct": 18.0,
+  "gst_applies_to": "brokerage + exchange transaction charges + SEBI charges",
+  "dp_charge_per_sell_inr": 15.34,
+  "dp_note": "Zerodha: 3.5 CDSL + 9.5 broker + 2.34 GST per scrip sold from demat. Another source says 13.5 plus GST (probably older).",
+  "slippage_pct_per_side_default": 0.05,
+  "slippage_note": "An ASSUMPTION, not a measurement. Tested at 0, 0.05, 0.1 and 0.2 percent per side.",
+  "not_covered": "Futures and options costs differ and are not modelled. Short selling is intraday-only in cash and is not modelled; bearish signals on the stock are hypothetical.",
+  "sources": [
+    "https://www.zerodha.com/charges",
+    "https://support.zerodha.com/category/account-opening/resident-individual/ri-charges/articles/exchange-transaction-charges",
+    "https://nsearchives.nseindia.com/content/circulars/FA73061.pdf"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "RELIANCE",
+  "side": "buy",
+  "date": "2026-11-02",
+  "setup": "orb",
+  "entry": 1310.4,
+  "entry_time": "09:45 AM",
+  "entry_bar": 6,
+  "interval": "5m",
+  "opening_range": {"high": 1308.0, "low": 1296.5, "minutes": 15},
+  "stop": 1302.25,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 1318.55,
+  "target_r": 1.0,
+  "target_label": "1R (one times the risk)",
+  "risk_per_share": 8.15,
+  "reward_risk": 1.0,
+  "flat_by": "15:15"
+}

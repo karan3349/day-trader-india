@@ -1,0 +1,254 @@
+{
+  "[DEMO] HDFC Bank (NSE: HDFCBANK) reports synthetic Q2 loan growth ahead of estimates": {
+    "facts": [
+      "DEMO: the headline states: HDFC Bank (NSE: HDFCBANK) reports synthetic Q2 loan growth ahead of estimates"
+    ],
+    "inference": [
+      "DEMO: a positive reading is a hypothesis from the headline only; it was not checked against filings."
+    ],
+    "event_category": "earnings",
+    "affected": {
+      "symbols": [
+        "HDFCBANK"
+      ],
+      "sector": null,
+      "mapping_confidence": "medium"
+    },
+    "impact": "positive",
+    "time_horizon": {
+      "value": "days",
+      "why": "DEMO: canned example, no real analysis behind it"
+    },
+    "evidence": [
+      "DEMO: headline text only"
+    ],
+    "counterpoints": [
+      "DEMO: the headline may already be priced in"
+    ],
+    "uncertainty": [
+      "DEMO: the item is synthetic and unconfirmed",
+      "Source is a secondary headline, not an exchange disclosure"
+    ],
+    "invalidation": [
+      "A correction or denial from the company",
+      "Price falling back under the opening-range high"
+    ],
+    "confirmation": "unconfirmed",
+    "sources": [
+      {
+        "url": "https://example.com/demo/hdfcbank-1",
+        "published_at": null
+      }
+    ]
+  },
+  "[DEMO] State Bank of India (NSE: SBIN) announces synthetic large corporate order win": {
+    "facts": [
+      "DEMO: the headline states: State Bank of India (NSE: SBIN) announces synthetic large corporate order win"
+    ],
+    "inference": [
+      "DEMO: a positive reading is a hypothesis from the headline only; it was not checked against filings."
+    ],
+    "event_category": "order",
+    "affected": {
+      "symbols": [
+        "SBIN"
+      ],
+      "sector": null,
+      "mapping_confidence": "medium"
+    },
+    "impact": "positive",
+    "time_horizon": {
+      "value": "days",
+      "why": "DEMO: canned example, no real analysis behind it"
+    },
+    "evidence": [
+      "DEMO: headline text only"
+    ],
+    "counterpoints": [
+      "DEMO: the headline may already be priced in"
+    ],
+    "uncertainty": [
+      "DEMO: the item is synthetic and unconfirmed",
+      "Source is a secondary headline, not an exchange disclosure"
+    ],
+    "invalidation": [
+      "A correction or denial from the company",
+      "Price falling back under the opening-range high"
+    ],
+    "confirmation": "unconfirmed",
+    "sources": [
+      {
+        "url": "https://example.com/demo/sbin-1",
+        "published_at": null
+      }
+    ]
+  },
+  "[DEMO] Infosys (NSE: INFY) signs synthetic multi-year cloud deal": {
+    "facts": [
+      "DEMO: the headline states: Infosys (NSE: INFY) signs synthetic multi-year cloud deal"
+    ],
+    "inference": [
+      "DEMO: a positive reading is a hypothesis from the headline only; it was not checked against filings."
+    ],
+    "event_category": "order",
+    "affected": {
+      "symbols": [
+        "INFY"
+      ],
+      "sector": null,
+      "mapping_confidence": "medium"
+    },
+    "impact": "positive",
+    "time_horizon": {
+      "value": "weeks",
+      "why": "DEMO: canned example, no real analysis behind it"
+    },
+    "evidence": [
+      "DEMO: headline text only"
+    ],
+    "counterpoints": [
+      "DEMO: the headline may already be priced in"
+    ],
+    "uncertainty": [
+      "DEMO: the item is synthetic and unconfirmed",
+      "Source is a secondary headline, not an exchange disclosure"
+    ],
+    "invalidation": [
+      "A correction or denial from the company",
+      "Price falling back under the opening-range high"
+    ],
+    "confirmation": "unconfirmed",
+    "sources": [
+      {
+        "url": "https://example.com/demo/infy-1",
+        "published_at": null
+      }
+    ]
+  },
+  "[DEMO] Reliance Industries (NSE: RELIANCE) faces synthetic regulatory query on a unit": {
+    "facts": [
+      "DEMO: the headline states: Reliance Industries (NSE: RELIANCE) faces synthetic regulatory query on a unit"
+    ],
+    "inference": [
+      "DEMO: a negative reading is a hypothesis from the headline only; it was not checked against filings."
+    ],
+    "event_category": "regulation",
+    "affected": {
+      "symbols": [
+        "RELIANCE"
+      ],
+      "sector": null,
+      "mapping_confidence": "medium"
+    },
+    "impact": "negative",
+    "time_horizon": {
+      "value": "days",
+      "why": "DEMO: canned example, no real analysis behind it"
+    },
+    "evidence": [
+      "DEMO: headline text only"
+    ],
+    "counterpoints": [
+      "DEMO: the headline may already be priced in"
+    ],
+    "uncertainty": [
+      "DEMO: the item is synthetic and unconfirmed",
+      "Source is a secondary headline, not an exchange disclosure"
+    ],
+    "invalidation": [
+      "A correction or denial from the company",
+      "Price falling back under the opening-range high"
+    ],
+    "confirmation": "unconfirmed",
+    "sources": [
+      {
+        "url": "https://example.com/demo/reliance-1",
+        "published_at": null
+      }
+    ]
+  },
+  "[DEMO] Axis Bank (NSE: AXISBANK) synthetic update: deposit growth beats estimates": {
+    "facts": [
+      "DEMO: the headline states: Axis Bank (NSE: AXISBANK) synthetic update: deposit growth beats estimates"
+    ],
+    "inference": [
+      "DEMO: a positive reading is a hypothesis from the headline only; it was not checked against filings."
+    ],
+    "event_category": "earnings",
+    "affected": {
+      "symbols": [
+        "AXISBANK"
+      ],
+      "sector": null,
+      "mapping_confidence": "medium"
+    },
+    "impact": "positive",
+    "time_horizon": {
+      "value": "days",
+      "why": "DEMO: canned example, no real analysis behind it"
+    },
+    "evidence": [
+      "DEMO: headline text only"
+    ],
+    "counterpoints": [
+      "DEMO: the headline may already be priced in"
+    ],
+    "uncertainty": [
+      "DEMO: the item is synthetic and unconfirmed",
+      "Source is a secondary headline, not an exchange disclosure"
+    ],
+    "invalidation": [
+      "A correction or denial from the company",
+      "Price falling back under the opening-range high"
+    ],
+    "confirmation": "unconfirmed",
+    "sources": [
+      {
+        "url": "https://example.com/demo/axisbank-1",
+        "published_at": null
+      }
+    ]
+  },
+  "[DEMO] HCL Technologies (NSE: HCLTECH) synthetic guidance commentary is mixed": {
+    "facts": [
+      "DEMO: the headline states: HCL Technologies (NSE: HCLTECH) synthetic guidance commentary is mixed"
+    ],
+    "inference": [
+      "DEMO: a mixed reading is a hypothesis from the headline only; it was not checked against filings."
+    ],
+    "event_category": "earnings",
+    "affected": {
+      "symbols": [
+        "HCLTECH"
+      ],
+      "sector": null,
+      "mapping_confidence": "medium"
+    },
+    "impact": "mixed",
+    "time_horizon": {
+      "value": "days",
+      "why": "DEMO: canned example, no real analysis behind it"
+    },
+    "evidence": [
+      "DEMO: headline text only"
+    ],
+    "counterpoints": [
+      "DEMO: the headline may already be priced in"
+    ],
+    "uncertainty": [
+      "DEMO: the item is synthetic and unconfirmed",
+      "Source is a secondary headline, not an exchange disclosure"
+    ],
+    "invalidation": [
+      "A correction or denial from the company",
+      "Price falling back under the opening-range high"
+    ],
+    "confirmation": "unconfirmed",
+    "sources": [
+      {
+        "url": "https://example.com/demo/hcltech-1",
+        "published_at": null
+      }
+    ]
+  }
+}

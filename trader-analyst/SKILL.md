@@ -1,26 +1,28 @@
 ---
 name: trader-analyst
 description: >-
-  The Earnings Analyst. Reads a company's reported numbers straight from SEC
-  EDGAR (XBRL company facts from its 10-Qs and 10-Ks, plus the latest earnings
-  8-K and its press release) and sums up what changed: revenue, gross,
-  operating and net margins, net income and diluted EPS, quarter by quarter,
-  each against the same quarter a year earlier, with the trailing twelve
-  months. Reads an earnings call transcript when you paste one. Use when the
-  user says "how did Tesla's earnings look", "analyze the earnings", "what
-  changed this quarter", "is revenue growing", "check the 10-Q", "compare
-  margins", "sum up the call", "does it report this week", or before trading
-  a stock around its earnings.
-argument-hint: "[tickers]"
+  The Earnings Analyst. Reads an Indian company's reported quarterly results
+  from NSE (the XBRL file filed with each result) and sums up what changed:
+  revenue, operating and net margins, net profit and diluted EPS, quarter by
+  quarter, each against the same quarter a year earlier, with the last four
+  quarters, in Rs crore with the Indian fiscal quarter (Q3 FY25). Also says
+  when the next results board meeting is, so an option is not held through
+  results by accident. Reads an earnings call transcript when you paste one,
+  and takes numbers you type in when NSE does not answer. Use when the user
+  says "how did Reliance's results look", "analyze the earnings", "what
+  changed this quarter", "is revenue growing", "compare margins", "sum up the
+  call", "does it report this week", "when are the results", or before trading
+  a stock around its results.
+argument-hint: "[symbols]"
 ---
 
 # trader-analyst
 
-Earnings move stocks more than anything else on the calendar, and the press
+Results move stocks more than anything else on the calendar, and the press
 release is written to put the best number first. This skill reads the numbers
-the company actually filed with the SEC, lines them up quarter by quarter, and
-says plainly what changed. For a day trader it answers two questions before a
-trade: what did the last report say, and is the next one inside this trade?
+the company actually filed with NSE, lines them up quarter by quarter, and
+says plainly what changed. For a trader it answers two questions before a
+trade: what did the last result say, and is the next one inside this trade?
 
 Tool in this folder (standard library Python, no keys):
 
@@ -28,92 +30,122 @@ Tool in this folder (standard library Python, no keys):
 python3 "${CLAUDE_SKILL_DIR}/facts.py" --help
 ```
 
-It needs the SEC User-Agent (`sec_user_agent` in `trader/config.json`, or
-`SEC_USER_AGENT`): "Your Name you@example.com" with the user's real name and
-email. It refuses to call SEC without one.
-
 ## What it reads and writes
 
-- Reads `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` (every
-  number the company has tagged in its filings), the company's submissions
-  list (for the newest 10-Q or 10-K and the newest 8-K with item 2.02,
-  "Results of Operations") and that 8-K's folder to find the press release
-  (the EX-99.1 exhibit).
-- Writes `trader/metrics.json` with `--metrics`: one row per company (TTM
-  revenue, net income and diluted EPS, the latest margins and growth), for
-  your notes or a spreadsheet. `metrics.example.json` in this folder is a
-  real run for AAPL, AXP, GOOGL, KO and BAC on 2026-10-13.
+- Reads the list of a company's quarterly results filings from NSE
+  (`https://www.nseindia.com/api/corporates-financial-results?...&period=Quarterly`)
+  and, for each quarter, the XBRL file linked in it
+  (`https://nsearchives.nseindia.com/corporate/xbrl/...`). It takes the
+  three-month figures from the file: revenue from operations (banks: total
+  income), profit before tax, finance costs, other income, net profit
+  (attributable to owners) and diluted EPS.
+- Consolidated results when the newest quarter has them, otherwise
+  standalone; `--standalone` forces standalone. The quarters it shows are all
+  on that one basis.
+- The next results date comes from NSE's board-meeting list and event
+  calendar (`corporate-board-meetings`, `event-calendar`). It is shown under
+  every report and on its own with `--results-date`.
+- Writes `trader/metrics.json` with `--metrics`: one row per company (last
+  four quarters' revenue, net profit and EPS, the latest margins and growth),
+  for your notes or a spreadsheet. `metrics.example.json` in this folder is a
+  replay of TCS and HDFC Bank from NSE data saved in the tests (quarter ending
+  31 Dec 2024).
 - Earnings calls: the tool does not fetch transcripts. If the user pastes one
-  (or the company's IR page has it), read it and sum up what management said
-  changed: guidance, margins, demand, anything they declined to answer.
-- The next report date is not in SEC data. Look for it in `/trader-news`
-  headlines or on the company's investor relations page, and say where it
-  came from.
+  (or the company's investor page has it), read it and sum up what management
+  said changed: guidance, margins, demand, anything they declined to answer.
+
+NSE is not an official feed for scripts. It often answers 403 or stalls, and
+the tool does not try to get around that; it says so and stops. Two ways on:
+
+- Read the result by hand at
+  `https://www.nseindia.com/companies-listing/corporate-filings-financial-results`
+  and type the quarters into a CSV (`quarter_end,revenue,operating_profit,
+  net_profit,eps`, money in Rs crore, EPS in Rs; operating_profit and eps may
+  be empty), then `facts.py --csv my-quarters.csv --name "My Co"`. The same
+  table and "what changed" lines come out.
+- Try again later: when NSE does answer, it answers in under a second.
+
+No other free source worked from the test machine: BSE's API answered 403 and
+Yahoo's fundamentals endpoint answered 429. SIP, mutual fund and bond data are
+not here.
 
 ## The rules
 
-- **Filed numbers first.** The table comes from XBRL facts the company filed.
-  Use the press release for context (guidance, segment colour), and say which
-  numbers came from where.
+- **Filed numbers first.** The table comes from the XBRL the company filed.
+  Use the press release and the results note for context (guidance, segment
+  colour), and say which numbers came from where.
 - **Compare like with like.** Growth is against the same quarter a year
-  earlier. Quarter-on-quarter changes are shown but many businesses are
-  seasonal (Apple's December quarter is always its biggest).
-- **Say what is derived.** Companies do not file a Q4 10-Q. The fourth
-  quarter is the 10-K year minus the three quarters inside it and is marked
-  "derived"; derived EPS is approximate.
-- **Say when the data lags.** SEC's facts API can trail a filing. When the
-  newest 10-Q is later than the newest quarter in the facts, the tool prints a
-  NOTE with the link: read the 10-Q itself before summarising.
-- **Flag one-offs.** When net income is above operating income, gains outside
-  the business (investment marks, tax items) are inside it. The tool says so.
-  Banks and insurers have no gross margin: blank, not zero.
+  earlier. Quarter-on-quarter changes are shown, but many businesses are
+  seasonal (a festive quarter is always the biggest for autos and consumer
+  names).
+- **Know what the margins are.** Operating margin is profit before tax plus
+  finance costs minus other income, as a share of revenue from operations. For
+  a bank it is operating profit before provisions over total income. There is
+  no gross margin: Indian results are not filed with a cost of goods line.
+  Margins can be blank for formats the tool does not read; blank, not zero.
+- **Say when the data lags.** If the newest quarter NSE returned ended more
+  than about 135 days ago, the tool prints a NOTE with the link: a newer
+  result may exist, read it before summarising. When this was tested on
+  2026-11-04, NSE's list for TCS, Reliance and HDFC Bank stopped at the
+  December 2024 quarter, so treat the first run on any company with this
+  check in mind.
+- **Flag one-offs.** An exceptional item in the quarter is shown in rupees;
+  net profit is then not a clean read of the business.
+- **Say what is unaudited.** Quarterly results are usually unaudited (limited
+  review); the tool says so when the filing says so.
+- **A typed or missing quarter is not guessed.** An old filing in a layout the
+  tool cannot read is listed as a NOTE and its quarter is left out, so a
+  growth figure can show `-`.
 
 ## Steps
 
-1. Run it for the companies in question (or the tickers on
+1. Run it for the companies in question (or the symbols on
    `trader/watchlist.json`):
 
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/facts.py" TSLA
-   python3 "${CLAUDE_SKILL_DIR}/facts.py" TSLA NVDA AMD --metrics trader/metrics.json
+   python3 "${CLAUDE_SKILL_DIR}/facts.py" RELIANCE
+   python3 "${CLAUDE_SKILL_DIR}/facts.py" TCS INFY HDFCBANK --metrics trader/metrics.json
+   python3 "${CLAUDE_SKILL_DIR}/facts.py" RELIANCE TCS --results-date
    ```
 
-   `--quarters 8` shows two years, `--json` everything machine-readable,
-   `--cik` a company without a ticker.
-2. Open the latest earnings press release (the EX-99 link) and the 10-Q when
-   the numbers need context, and read them.
+   `--quarters 8` shows two years (it reads four more quarters for the growth
+   figures), `--json` everything machine-readable, `--no-calendar` skips the
+   next-results lookup.
+2. Open the latest results press release and the results note on NSE when the
+   numbers need context, and read them.
 3. Write the summary: one line on the quarter (revenue, EPS, growth), one on
-   margins, one on anything unusual (a one-off, a derived quarter, data that
+   margins, one on anything unusual (a one-off, a missing quarter, data that
    lags), and the links. Plain words, real numbers, no adjectives the numbers
    do not support.
-4. If the next report falls inside the planned trade (an overnight hold, or a
-   report before the open), say it before `/trader-exit` sets the stop: a stop
-   does not protect against a gap, the stock can open past it.
+4. If the next results fall inside the planned trade, say it before
+   `/trader-exit` sets the stop: a stop does not protect against a gap, and an
+   option bought before results can lose value after them even when the stock
+   moves the right way (the implied volatility falls once the news is out).
+   For a swing option trade, results inside the holding period are a reason
+   to skip the setup or choose an expiry and size you can lose entirely.
 
-## Example: the reel's stock
+## Example
 
-`facts.py TSLA` (run 2026-10-20): quarter ending 2026-06-30 (Q2 2026),
-revenue $28.24B, +25.5% against a year earlier, net income $1.11B (-4.9%),
-diluted EPS $0.32 (-3.0%); gross margin 16.8% (-4.3 points on the quarter
-before), operating margin 1.4%; last four quarters $103.6B revenue and $1.08
-EPS. The tool flags that net income is above operating income, so gains
-outside the business are inside it. Latest 10-Q filed 2026-07-23. Monday's
-headlines said Tesla reports this week, so the summary ends: "The next report
-is days away. A day trade that closes before the bell is not exposed to it;
-anything held overnight is."
+Replay of NSE data saved in the tests, `facts.py TCS` as of January 2025: the
+quarter ending 2024-12-31 (Q3 FY25) shows revenue Rs 63,973 crore, +5.6%
+against a year earlier, net profit Rs 12,380 crore, diluted EPS Rs 34.21
+(+12.9%), operating margin 24.5% and net margin 19.4%; the last four quarters
+add up to Rs 2,52,082 crore of revenue and EPS Rs 134.78. HDFC Bank's total
+income for the same quarter was Rs 1,12,194 crore, with the bank format note.
 
-`facts.py AAPL` (2026-10-13): revenue $109.42B, +16.4% against a year
-earlier, diluted EPS $2.02 (+28.7%). For Coca-Cola the tool noted that SEC's
-facts stopped at 2026-04-03 while the 10-Q for 2026-07-03 was already filed,
-so the summary read that 10-Q directly.
+`facts.py RELIANCE --results-date` (tests, dated 2026-10-28) answered "next
+results board meeting 2026-10-30 (in 2 days)  REPORTS THIS WEEK", quoting
+NSE's notice for the half-yearly results. After the meeting it says no
+upcoming meeting is shown and gives the last one's date. That is not proof the
+next result is far off: companies announce the date shortly before.
 
 ## What it never does
 
 - Never says a stock is cheap, expensive, a buy or a sell. It reports what
   the company filed.
 - Never invents a number the filings do not have, or estimates a quarter it
-  cannot derive.
-- Never calls SEC without the User-Agent, and stays well under 10 requests a
+  cannot read.
+- Never gets around NSE blocking it, and stays well under one request a
   second.
 
 ## Safety

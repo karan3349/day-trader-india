@@ -1,0 +1,11 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "RELIANCE",
+  "side": "buy",
+  "date": "2026-11-02",
+  "entry": 1290.0,
+  "stop": 1281.5,
+  "target": 1298.5,
+  "risk_per_share": 8.5,
+  "flat_by": "15:15"
+}

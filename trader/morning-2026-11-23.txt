@@ -1,0 +1,69 @@
+MORNING ROUTINE  2026-11-23 12:08 IST
+India 2026-11-23 12:08 IST (Monday): NSE OPEN, regular session.
+
+MARKET AND SECTORS (daily bars, Yahoo)
+  Nifty 50        25522.8  5d  +0.9%  20d +12.9%  vs EMA20  +3.5%  vs EMA50  +6.3%
+  Bank Nifty      63281.8  5d  +2.8%  20d +16.6%  vs EMA20  +5.6%  vs EMA50  +9.3%
+  India VIX          18.0  5d +14.8%  20d  +6.8%  vs EMA20 +11.6%  vs EMA50 +19.8%
+  Nifty IT        31899.3  5d  -0.1%  20d  -0.3%  vs EMA20  +0.8%  vs EMA50  +2.9%
+  Nifty Auto      28708.9  5d  +4.1%  20d +15.5%  vs EMA20  +4.7%  vs EMA50  +6.4%
+  Nifty Pharma    28499.1  5d  +1.4%  20d +12.5%  vs EMA20  +2.5%  vs EMA50  +5.1%
+  Nifty FMCG      48402.9  5d  +1.5%  20d +13.4%  vs EMA20  +3.7%  vs EMA50  +5.0%
+  Nifty Energy    36876.0  5d  -1.1%  20d  +6.8%  vs EMA20  +0.1%  vs EMA50  -0.0%
+  Nifty Metal     11855.3  5d  -4.8%  20d  +3.3%  vs EMA20  -3.7%  vs EMA50  -4.6%
+  Nifty Realty      940.5  5d  +3.5%  20d +19.9%  vs EMA20  +5.5%  vs EMA50  +8.2%
+  Nifty Infra      9580.7  5d  +0.4%  20d +12.0%  vs EMA20  +2.6%  vs EMA50  +4.6%
+
+PRE-MARKET SCAN (daily setups, affordable for your capital)
+  Wrote trader/watchlist.json (mode daily, 97 hits).
+
+OPENING-RANGE SCAN
+  Wrote trader/watchlist.json (mode orb, 80 hits).
+
+CANDIDATES (a daily breakout or bull flag AND an opening-range breakout today): 11
+  ITCHOTELS    RSI  69.2  breakout_20d           ORB +0.41% at 9:40 AM
+  PWL          RSI  58.6  breakout_20d           ORB +0.29% at 10:00 AM
+  MEESHO       RSI  70.4  breakout_20d+bull_flag ORB +0.28% at 9:50 AM
+  DIVISLAB     RSI  68.5  bull_flag              ORB +0.22% at 9:45 AM
+  WELSPUNLIV   RSI  63.6  breakout_20d           ORB +0.16% at 10:05 AM
+  EIHOTEL      RSI  70.5  breakout_20d           ORB +0.16% at 9:45 AM
+  PERSISTENT   RSI  62.0  breakout_20d+reclaim_ma20 ORB +0.11% at 9:40 AM
+  ATHERENERG   RSI  71.1  bull_flag              ORB +0.11% at 9:50 AM
+  DLF          RSI  73.5  breakout_20d           ORB +0.09% at 11:20 AM
+  ITI          RSI  49.1  bull_flag              ORB +0.07% at 10:15 AM
+  PVRINOX      RSI  66.7  bull_flag              ORB +0.05% at 10:25 AM
+
+TRADE PLANS (ranked by the Time Machine's historical average R for this rule)
+
+  ITCHOTELS
+    entry     TRIGGERED 9:40 AM at Rs 186.89: the 9:35 bar (bar 4) closed above the range high Rs 186.13 (+0.41%).
+    entry_px  Entry         Rs 186.89 at 9:40 AM (bar 4)
+    stop      Stop          Rs 185.35
+    target    Target        Rs 189.95
+    odds      target first   19.7 %
+    odds2     stop first     60.0 %
+    history   fired 35 times: 9 target, 17 stop, 9 neither. Average R +0.121
+
+  MEESHO
+    entry     TRIGGERED 9:50 AM at Rs 264.75: the 9:45 bar (bar 6) closed above the range high Rs 264.00 (+0.28%).
+    entry_px  Entry         Rs 264.75 at 9:50 AM (bar 6)
+    stop      Stop          Rs 262.00
+    target    Target        Rs 270.25
+    odds      target first   30.5 %
+    odds2     stop first     50.0 %
+    history   fired 39 times: 7 target, 14 stop, 18 neither. Average R +0.066
+
+  PWL
+    entry     TRIGGERED 10:00 AM at Rs 139.25: the 9:55 bar (bar 8) closed above the range high Rs 138.85 (+0.29%).
+    entry_px  Entry         Rs 139.25 at 10:00 AM (bar 8)
+    stop      Stop          Rs 137.30
+    target    Target        Rs 143.15
+    odds      target first   18.4 %
+    odds2     stop first     48.8 %
+    history   fired 31 times: 7 target, 13 stop, 11 neither. Average R +0.045
+
+No candidate has a clear historical edge (best average R +0.12). Skipping is a fair call.
+
+F&O: stock options are not planned here. Check lot size, premium and spread in your broker app,
+Rs 50,000 cap, monthly expiry, never within 2 trading days of expiry. Nothing was placed.
+Not financial advice. Rules produce lists of charts, not predictions.
