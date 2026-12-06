@@ -1,0 +1,158 @@
+{
+ "stocks": 135,
+ "info": {
+  "stock_days": 98243,
+  "skips": {
+   "no breakout": 46971,
+   "no valid exit plan": 11,
+   "opening range incomplete": 7
+  },
+  "strict_days_pct": 99.9,
+  "bars_missing_pct": 0.0
+ },
+ "trades": 51254,
+ "checks": {
+  "look_ahead": {
+   "checked": 300,
+   "mismatches": 0
+  },
+  "against_trader_entry": {
+   "checked": 60,
+   "mismatches": 0,
+   "examples": []
+  }
+ },
+ "costs": {
+  "round_trip_pct_before_slippage_at_20k": 0.1063,
+  "verified_on": "2026-12-06 (statutory lines only)",
+  "slippage_default_pct_per_side": 0.05
+ },
+ "period": "2023-12-07 to 2026-12-04",
+ "all_period": {
+  "n": 51254,
+  "win_pct": 36.0,
+  "avg_R": -0.2907,
+  "total_R": -14899.5,
+  "profit_factor": 0.58,
+  "max_drawdown_R": 14899.5,
+  "days": 735,
+  "ci95": [
+   -0.3176,
+   -0.2633
+  ]
+ },
+ "halves": {
+  "first": {
+   "n": 25332,
+   "win_pct": 36.8,
+   "avg_R": -0.2576,
+   "total_R": -6525.3,
+   "profit_factor": 0.62,
+   "max_drawdown_R": 6537.4,
+   "days": 367,
+   "ci95": [
+    -0.2992,
+    -0.2187
+   ]
+  },
+  "second": {
+   "n": 25922,
+   "win_pct": 35.3,
+   "avg_R": -0.3231,
+   "total_R": -8374.2,
+   "profit_factor": 0.54,
+   "max_drawdown_R": 8375.9,
+   "days": 368,
+   "ci95": [
+    -0.3576,
+    -0.2909
+   ]
+  },
+  "split_date": "2025-06-09"
+ },
+ "by_year": {
+  "2023": {
+   "n": 1180,
+   "win_pct": 36.9,
+   "avg_R": -0.2834,
+   "total_R": -334.5,
+   "profit_factor": 0.61,
+   "max_drawdown_R": 334.5,
+   "days": 16,
+   "ci95": [
+    -0.4781,
+    -0.0692
+   ]
+  },
+  "2024": {
+   "n": 16633,
+   "win_pct": 36.1,
+   "avg_R": -0.2762,
+   "total_R": -4594.1,
+   "profit_factor": 0.6,
+   "max_drawdown_R": 4597.5,
+   "days": 245,
+   "ci95": [
+    -0.3229,
+    -0.2284
+   ]
+  },
+  "2025": {
+   "n": 17487,
+   "win_pct": 35.8,
+   "avg_R": -0.3071,
+   "total_R": -5369.8,
+   "profit_factor": 0.56,
+   "max_drawdown_R": 5385.6,
+   "days": 247,
+   "ci95": [
+    -0.3611,
+    -0.254
+   ]
+  },
+  "2026": {
+   "n": 15954,
+   "win_pct": 36.1,
+   "avg_R": -0.2884,
+   "total_R": -4601.2,
+   "profit_factor": 0.57,
+   "max_drawdown_R": 4613.4,
+   "days": 227,
+   "ci95": [
+    -0.329,
+    -0.2458
+   ]
+  }
+ },
+ "slippage_sensitivity": {
+  "0": -0.146,
+  "0.05": -0.2907,
+  "0.1": -0.4354,
+  "0.2": -0.7248
+ },
+ "gross_avg_R_before_costs": 0.0078,
+ "random_entry": {
+  "n": 49239,
+  "win_pct": 32.5,
+  "avg_R": -0.5449,
+  "total_R": -26830.1,
+  "profit_factor": 0.31,
+  "max_drawdown_R": 26830.1,
+  "days": 735,
+  "ci95": [
+   -0.5703,
+   -0.5186
+  ]
+ },
+ "exits": {
+  "target": 9088,
+  "stop": 23321,
+  "time": 18845
+ },
+ "avg_risk_pct_of_entry": 0.886,
+ "avg_cost_in_R_at_base_slippage": 0.2985,
+ "verdict": [
+  "NO EDGE",
+  "net expectancy is -0.291 R per trade after intraday costs and slippage"
+ ]
+}

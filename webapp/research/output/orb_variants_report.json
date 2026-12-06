@@ -1,0 +1,749 @@
+{
+ "stocks": 135,
+ "period": "2023-12-07 to 2026-12-04",
+ "holdout_from": "2025-06-09",
+ "checks": {
+  "look_ahead": {
+   "V0": {
+    "checked": 200,
+    "mismatches": 0
+   },
+   "V1": {
+    "checked": 200,
+    "mismatches": 0
+   },
+   "V2": {
+    "checked": 200,
+    "mismatches": 0
+   },
+   "V3": {
+    "checked": 200,
+    "mismatches": 0
+   },
+   "V4": {
+    "checked": 187,
+    "mismatches": 0
+   },
+   "V5": {
+    "checked": 200,
+    "mismatches": 0
+   }
+  },
+  "v0_equals_orb_study": {
+   "checked": 300,
+   "mismatches": 0
+  }
+ },
+ "nifty_days": 1185,
+ "nifty_up_share_pct": 59.3,
+ "variants": {
+  "V0": {
+   "name": "app rule: OR-high breakout, stop OR mid",
+   "skips": {
+    "no breakout": 46971,
+    "no valid exit plan": 11,
+    "opening range incomplete": 7
+   },
+   "trades": 51254,
+   "all_period": {
+    "n": 51254,
+    "win_pct": 36.0,
+    "avg_R": -0.2907,
+    "total_R": -14899.5,
+    "profit_factor": 0.58,
+    "max_drawdown_R": 14899.5,
+    "days": 735,
+    "ci95": [
+     -0.3176,
+     -0.2633
+    ]
+   },
+   "halves": {
+    "first": {
+     "n": 25332,
+     "win_pct": 36.8,
+     "avg_R": -0.2576,
+     "total_R": -6525.3,
+     "profit_factor": 0.62,
+     "max_drawdown_R": 6537.4,
+     "days": 367,
+     "ci95": [
+      -0.2992,
+      -0.2187
+     ]
+    },
+    "second": {
+     "n": 25922,
+     "win_pct": 35.3,
+     "avg_R": -0.3231,
+     "total_R": -8374.2,
+     "profit_factor": 0.54,
+     "max_drawdown_R": 8375.9,
+     "days": 368,
+     "ci95": [
+      -0.3576,
+      -0.2909
+     ]
+    }
+   },
+   "by_year": {
+    "2023": {
+     "n": 1180,
+     "win_pct": 36.9,
+     "avg_R": -0.2834,
+     "total_R": -334.5,
+     "profit_factor": 0.61,
+     "max_drawdown_R": 334.5,
+     "days": 16,
+     "ci95": [
+      -0.4781,
+      -0.0692
+     ]
+    },
+    "2024": {
+     "n": 16633,
+     "win_pct": 36.1,
+     "avg_R": -0.2762,
+     "total_R": -4594.1,
+     "profit_factor": 0.6,
+     "max_drawdown_R": 4597.5,
+     "days": 245,
+     "ci95": [
+      -0.3229,
+      -0.2284
+     ]
+    },
+    "2025": {
+     "n": 17487,
+     "win_pct": 35.8,
+     "avg_R": -0.3071,
+     "total_R": -5369.8,
+     "profit_factor": 0.56,
+     "max_drawdown_R": 5385.6,
+     "days": 247,
+     "ci95": [
+      -0.3611,
+      -0.254
+     ]
+    },
+    "2026": {
+     "n": 15954,
+     "win_pct": 36.1,
+     "avg_R": -0.2884,
+     "total_R": -4601.2,
+     "profit_factor": 0.57,
+     "max_drawdown_R": 4613.4,
+     "days": 227,
+     "ci95": [
+      -0.329,
+      -0.2458
+     ]
+    }
+   },
+   "slippage_sensitivity": {
+    "0": -0.146,
+    "0.05": -0.2907,
+    "0.1": -0.4354,
+    "0.2": -0.7248
+   },
+   "gross_avg_R": 0.0078,
+   "avg_risk_pct": 0.886,
+   "cost_R": 0.2985,
+   "exits": {
+    "target": 9088,
+    "stop": 23321,
+    "time": 18845
+   },
+   "verdict": [
+    "NO EDGE",
+    "average -0.291 R over the whole period, -0.323 R in the holdout half"
+   ]
+  },
+  "V1": {
+   "name": "stop at OR low",
+   "skips": {
+    "no breakout": 46971,
+    "no valid exit plan": 9,
+    "opening range incomplete": 7
+   },
+   "trades": 51256,
+   "all_period": {
+    "n": 51256,
+    "win_pct": 39.0,
+    "avg_R": -0.1558,
+    "total_R": -7987.5,
+    "profit_factor": 0.64,
+    "max_drawdown_R": 7987.5,
+    "days": 735,
+    "ci95": [
+     -0.1784,
+     -0.1328
+    ]
+   },
+   "halves": {
+    "first": {
+     "n": 25332,
+     "win_pct": 39.8,
+     "avg_R": -0.132,
+     "total_R": -3342.6,
+     "profit_factor": 0.69,
+     "max_drawdown_R": 3371.6,
+     "days": 367,
+     "ci95": [
+      -0.169,
+      -0.0978
+     ]
+    },
+    "second": {
+     "n": 25924,
+     "win_pct": 38.1,
+     "avg_R": -0.1792,
+     "total_R": -4644.9,
+     "profit_factor": 0.59,
+     "max_drawdown_R": 4652.4,
+     "days": 368,
+     "ci95": [
+      -0.2102,
+      -0.149
+     ]
+    }
+   },
+   "by_year": {
+    "2023": {
+     "n": 1180,
+     "win_pct": 38.8,
+     "avg_R": -0.1562,
+     "total_R": -184.4,
+     "profit_factor": 0.68,
+     "max_drawdown_R": 191.0,
+     "days": 16,
+     "ci95": [
+      -0.3319,
+      0.0015
+     ]
+    },
+    "2024": {
+     "n": 16633,
+     "win_pct": 38.8,
+     "avg_R": -0.1491,
+     "total_R": -2480.5,
+     "profit_factor": 0.66,
+     "max_drawdown_R": 2485.5,
+     "days": 245,
+     "ci95": [
+      -0.1909,
+      -0.1106
+     ]
+    },
+    "2025": {
+     "n": 17489,
+     "win_pct": 39.0,
+     "avg_R": -0.161,
+     "total_R": -2816.1,
+     "profit_factor": 0.62,
+     "max_drawdown_R": 2864.8,
+     "days": 247,
+     "ci95": [
+      -0.2022,
+      -0.1193
+     ]
+    },
+    "2026": {
+     "n": 15954,
+     "win_pct": 39.2,
+     "avg_R": -0.1571,
+     "total_R": -2506.5,
+     "profit_factor": 0.62,
+     "max_drawdown_R": 2530.9,
+     "days": 227,
+     "ci95": [
+      -0.1956,
+      -0.1204
+     ]
+    }
+   },
+   "slippage_sensitivity": {
+    "0": -0.075,
+    "0.05": -0.1558,
+    "0.1": -0.2366,
+    "0.2": -0.3983
+   },
+   "gross_avg_R": 0.0109,
+   "avg_risk_pct": 1.569,
+   "cost_R": 0.1667,
+   "exits": {
+    "target": 3130,
+    "stop": 11602,
+    "time": 36524
+   },
+   "verdict": [
+    "NO EDGE",
+    "average -0.156 R over the whole period, -0.179 R in the holdout half"
+   ]
+  },
+  "V2": {
+   "name": "V0 on NIFTY uptrend days",
+   "skips": {
+    "no breakout": 46971,
+    "NIFTY not in uptrend (or no NIFTY close)": 20396,
+    "no valid exit plan": 11,
+    "opening range incomplete": 7
+   },
+   "trades": 30858,
+   "all_period": {
+    "n": 30858,
+    "win_pct": 35.1,
+    "avg_R": -0.3137,
+    "total_R": -9678.6,
+    "profit_factor": 0.56,
+    "max_drawdown_R": 9678.6,
+    "days": 446,
+    "ci95": [
+     -0.3456,
+     -0.2819
+    ]
+   },
+   "halves": {
+    "first": {
+     "n": 17053,
+     "win_pct": 36.0,
+     "avg_R": -0.2766,
+     "total_R": -4716.2,
+     "profit_factor": 0.6,
+     "max_drawdown_R": 4728.3,
+     "days": 248,
+     "ci95": [
+      -0.3246,
+      -0.2308
+     ]
+    },
+    "second": {
+     "n": 13805,
+     "win_pct": 34.1,
+     "avg_R": -0.3595,
+     "total_R": -4962.4,
+     "profit_factor": 0.51,
+     "max_drawdown_R": 4964.1,
+     "days": 198,
+     "ci95": [
+      -0.4056,
+      -0.3133
+     ]
+    }
+   },
+   "by_year": {
+    "2023": {
+     "n": 1180,
+     "win_pct": 36.9,
+     "avg_R": -0.2834,
+     "total_R": -334.5,
+     "profit_factor": 0.61,
+     "max_drawdown_R": 334.5,
+     "days": 16,
+     "ci95": [
+      -0.4779,
+      -0.0715
+     ]
+    },
+    "2024": {
+     "n": 12447,
+     "win_pct": 35.6,
+     "avg_R": -0.287,
+     "total_R": -3572.7,
+     "profit_factor": 0.59,
+     "max_drawdown_R": 3577.0,
+     "days": 185,
+     "ci95": [
+      -0.3376,
+      -0.2367
+     ]
+    },
+    "2025": {
+     "n": 10835,
+     "win_pct": 34.6,
+     "avg_R": -0.3442,
+     "total_R": -3729.7,
+     "profit_factor": 0.52,
+     "max_drawdown_R": 3739.5,
+     "days": 153,
+     "ci95": [
+      -0.4068,
+      -0.2825
+     ]
+    },
+    "2026": {
+     "n": 6396,
+     "win_pct": 34.9,
+     "avg_R": -0.3192,
+     "total_R": -2041.7,
+     "profit_factor": 0.55,
+     "max_drawdown_R": 2053.9,
+     "days": 92,
+     "ci95": [
+      -0.3714,
+      -0.2655
+     ]
+    }
+   },
+   "slippage_sensitivity": {
+    "0": -0.1627,
+    "0.05": -0.3137,
+    "0.1": -0.4646,
+    "0.2": -0.7666
+   },
+   "gross_avg_R": -0.0022,
+   "avg_risk_pct": 0.854,
+   "cost_R": 0.3115,
+   "exits": {
+    "target": 5623,
+    "stop": 14408,
+    "time": 10827
+   },
+   "verdict": [
+    "NO EDGE",
+    "average -0.314 R over the whole period, -0.359 R in the holdout half"
+   ]
+  },
+  "V3": {
+   "name": "V0 with 1.5x relative volume",
+   "skips": {
+    "no breakout": 46971,
+    "relative volume under 1.5x (or under 20 days of history)": 43355,
+    "no valid exit plan": 11,
+    "opening range incomplete": 7
+   },
+   "trades": 7899,
+   "all_period": {
+    "n": 7899,
+    "win_pct": 38.9,
+    "avg_R": -0.17,
+    "total_R": -1342.7,
+    "profit_factor": 0.7,
+    "max_drawdown_R": 1360.9,
+    "days": 713,
+    "ci95": [
+     -0.2059,
+     -0.1342
+    ]
+   },
+   "halves": {
+    "first": {
+     "n": 3810,
+     "win_pct": 39.1,
+     "avg_R": -0.1374,
+     "total_R": -523.6,
+     "profit_factor": 0.76,
+     "max_drawdown_R": 540.6,
+     "days": 345,
+     "ci95": [
+      -0.1897,
+      -0.0871
+     ]
+    },
+    "second": {
+     "n": 4089,
+     "win_pct": 38.7,
+     "avg_R": -0.2003,
+     "total_R": -819.0,
+     "profit_factor": 0.66,
+     "max_drawdown_R": 843.3,
+     "days": 368,
+     "ci95": [
+      -0.2505,
+      -0.1486
+     ]
+    }
+   },
+   "by_year": {
+    "2024": {
+     "n": 2596,
+     "win_pct": 38.7,
+     "avg_R": -0.1383,
+     "total_R": -359.1,
+     "profit_factor": 0.76,
+     "max_drawdown_R": 362.8,
+     "days": 240,
+     "ci95": [
+      -0.1989,
+      -0.0766
+     ]
+    },
+    "2025": {
+     "n": 2650,
+     "win_pct": 38.1,
+     "avg_R": -0.2052,
+     "total_R": -543.9,
+     "profit_factor": 0.65,
+     "max_drawdown_R": 559.5,
+     "days": 246,
+     "ci95": [
+      -0.2624,
+      -0.1452
+     ]
+    },
+    "2026": {
+     "n": 2653,
+     "win_pct": 40.0,
+     "avg_R": -0.1657,
+     "total_R": -439.7,
+     "profit_factor": 0.71,
+     "max_drawdown_R": 463.7,
+     "days": 227,
+     "ci95": [
+      -0.2298,
+      -0.1032
+     ]
+    }
+   },
+   "slippage_sensitivity": {
+    "0": -0.0711,
+    "0.05": -0.17,
+    "0.1": -0.2689,
+    "0.2": -0.4666
+   },
+   "gross_avg_R": 0.034,
+   "avg_risk_pct": 1.328,
+   "cost_R": 0.204,
+   "exits": {
+    "target": 1204,
+    "stop": 3111,
+    "time": 3584
+   },
+   "verdict": [
+    "NO EDGE",
+    "average -0.170 R over the whole period, -0.200 R in the holdout half"
+   ]
+  },
+  "V4": {
+   "name": "OR-low stop + NIFTY uptrend + volume",
+   "skips": {
+    "no breakout": 46971,
+    "relative volume under 1.5x (or under 20 days of history)": 26256,
+    "NIFTY not in uptrend (or no NIFTY close)": 20396,
+    "no valid exit plan": 9,
+    "opening range incomplete": 7
+   },
+   "trades": 4604,
+   "all_period": {
+    "n": 4604,
+    "win_pct": 40.5,
+    "avg_R": -0.0983,
+    "total_R": -452.6,
+    "profit_factor": 0.73,
+    "max_drawdown_R": 480.0,
+    "days": 424,
+    "ci95": [
+     -0.1328,
+     -0.0645
+    ]
+   },
+   "halves": {
+    "first": {
+     "n": 2456,
+     "win_pct": 40.1,
+     "avg_R": -0.0833,
+     "total_R": -204.7,
+     "profit_factor": 0.77,
+     "max_drawdown_R": 215.0,
+     "days": 226,
+     "ci95": [
+      -0.1288,
+      -0.0357
+     ]
+    },
+    "second": {
+     "n": 2148,
+     "win_pct": 41.1,
+     "avg_R": -0.1154,
+     "total_R": -248.0,
+     "profit_factor": 0.69,
+     "max_drawdown_R": 278.6,
+     "days": 198,
+     "ci95": [
+      -0.1644,
+      -0.066
+     ]
+    }
+   },
+   "by_year": {
+    "2024": {
+     "n": 1985,
+     "win_pct": 39.7,
+     "avg_R": -0.087,
+     "total_R": -172.6,
+     "profit_factor": 0.76,
+     "max_drawdown_R": 176.1,
+     "days": 180,
+     "ci95": [
+      -0.1383,
+      -0.0328
+     ]
+    },
+    "2025": {
+     "n": 1555,
+     "win_pct": 38.8,
+     "avg_R": -0.1454,
+     "total_R": -226.0,
+     "profit_factor": 0.62,
+     "max_drawdown_R": 227.8,
+     "days": 152,
+     "ci95": [
+      -0.2051,
+      -0.089
+     ]
+    },
+    "2026": {
+     "n": 1064,
+     "win_pct": 44.5,
+     "avg_R": -0.0507,
+     "total_R": -54.0,
+     "profit_factor": 0.85,
+     "max_drawdown_R": 84.7,
+     "days": 92,
+     "ci95": [
+      -0.1182,
+      0.0186
+     ]
+    }
+   },
+   "slippage_sensitivity": {
+    "0": -0.0413,
+    "0.05": -0.0983,
+    "0.1": -0.1553,
+    "0.2": -0.2694
+   },
+   "gross_avg_R": 0.0194,
+   "avg_risk_pct": 2.28,
+   "cost_R": 0.1177,
+   "exits": {
+    "target": 223,
+    "stop": 799,
+    "time": 3582
+   },
+   "verdict": [
+    "NO EDGE",
+    "average -0.098 R over the whole period, -0.115 R in the holdout half"
+   ]
+  },
+  "V5": {
+   "name": "Module 7: 15-min trend, VWAP pullback, 1:2",
+   "skips": {
+    "no pullback setup": 53666
+   },
+   "trades": 44577,
+   "all_period": {
+    "n": 44577,
+    "win_pct": 31.7,
+    "avg_R": -0.757,
+    "total_R": -33742.7,
+    "profit_factor": 0.33,
+    "max_drawdown_R": 33742.7,
+    "days": 735,
+    "ci95": [
+     -0.7838,
+     -0.7297
+    ]
+   },
+   "halves": {
+    "first": {
+     "n": 22113,
+     "win_pct": 33.0,
+     "avg_R": -0.676,
+     "total_R": -14949.2,
+     "profit_factor": 0.37,
+     "max_drawdown_R": 14955.7,
+     "days": 367,
+     "ci95": [
+      -0.7128,
+      -0.6387
+     ]
+    },
+    "second": {
+     "n": 22464,
+     "win_pct": 30.3,
+     "avg_R": -0.8366,
+     "total_R": -18793.5,
+     "profit_factor": 0.29,
+     "max_drawdown_R": 18795.1,
+     "days": 368,
+     "ci95": [
+      -0.8718,
+      -0.802
+     ]
+    }
+   },
+   "by_year": {
+    "2023": {
+     "n": 1130,
+     "win_pct": 29.6,
+     "avg_R": -0.8214,
+     "total_R": -928.2,
+     "profit_factor": 0.3,
+     "max_drawdown_R": 931.8,
+     "days": 16,
+     "ci95": [
+      -0.943,
+      -0.7108
+     ]
+    },
+    "2024": {
+     "n": 14621,
+     "win_pct": 32.6,
+     "avg_R": -0.6985,
+     "total_R": -10212.4,
+     "profit_factor": 0.36,
+     "max_drawdown_R": 10212.4,
+     "days": 245,
+     "ci95": [
+      -0.7402,
+      -0.6549
+     ]
+    },
+    "2025": {
+     "n": 15316,
+     "win_pct": 31.8,
+     "avg_R": -0.7887,
+     "total_R": -12079.0,
+     "profit_factor": 0.31,
+     "max_drawdown_R": 12083.6,
+     "days": 247,
+     "ci95": [
+      -0.8436,
+      -0.7347
+     ]
+    },
+    "2026": {
+     "n": 13510,
+     "win_pct": 30.7,
+     "avg_R": -0.7789,
+     "total_R": -10523.2,
+     "profit_factor": 0.31,
+     "max_drawdown_R": 10523.2,
+     "days": 227,
+     "ci95": [
+      -0.8208,
+      -0.7354
+     ]
+    }
+   },
+   "slippage_sensitivity": {
+    "0": -0.4031,
+    "0.05": -0.757,
+    "0.1": -1.1108,
+    "0.2": -1.8185
+   },
+   "gross_avg_R": -0.027,
+   "avg_risk_pct": 0.424,
+   "cost_R": 0.73,
+   "exits": {
+    "target": 12018,
+    "stop": 27109,
+    "time": 5450
+   },
+   "verdict": [
+    "NO EDGE",
+    "average -0.757 R over the whole period, -0.837 R in the holdout half"
+   ]
+  }
+ }
+}
