@@ -154,6 +154,9 @@ def make_market(settings):
         return DemoMarket(settings.max_data_age_min)
     if settings.market_provider == "licensed":
         return LicensedMarket()
+    if settings.market_provider == "angel":
+        from .angel_market import AngelMarket      # imported here: angel_market itself imports this module
+        return AngelMarket(settings.max_data_age_min, realtime=settings.angel_realtime)
     return YahooMarket(settings.max_data_age_min)
 
 

@@ -1,0 +1,19 @@
+{
+ "verified_on": "2026-12-06 (statutory lines only)",
+ "how_verified": "Statutory lines (STT, stamp duty, exchange fee, SEBI fee, GST) matched Angel One's own Brokerage Calculator to the paisa for 25 x SBIN at Rs 800, intraday, via webapp/research/charges_check.py. The brokerage rule below is Zerodha's published 0.03% or Rs 20 per order as I know it, NOT verified; check your contract note.",
+ "segment": "equity intraday (MIS, squared off the same day), individual investor",
+ "brokerage_pct_per_order": 0.03,
+ "brokerage_cap_inr_per_order": 20.0,
+ "brokerage_note": "Zerodha: 0.03% of the order value or Rs 20 per executed order, whichever is lower. Other brokers differ; edit for yours.",
+ "stt_sell_pct": 0.025,
+ "stt_note": "Intraday STT is charged on the SELL side only.",
+ "stamp_duty_buy_pct": 0.003,
+ "exchange_txn_pct_per_side": 0.00307,
+ "exchange_txn_note": "Same NSE cash-segment rate the delivery model uses (confirmed against Angel on 6 Dec 2026).",
+ "sebi_pct_per_side": 0.0001,
+ "gst_pct": 18.0,
+ "gst_applies_to": "brokerage + exchange transaction charges + SEBI charges",
+ "slippage_pct_per_side_default": 0.05,
+ "slippage_note": "An ASSUMPTION, not a measurement. Tested at 0, 0.05, 0.1 and 0.2 percent per side.",
+ "not_covered": "Short selling, futures and options. No demat (DP) charge applies to a same-day square-off."
+}

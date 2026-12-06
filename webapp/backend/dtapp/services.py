@@ -90,6 +90,15 @@ class App:
         """A read-only Angel One options client, or None (with the reason on the provider card)."""
         if self.settings.demo:
             return None
+        if hasattr(self.market, "sdk_client"):      # the Angel market provider: share its one login
+            try:
+                c = self.market.sdk_client(self.now())
+            except opt.OptionsError as e:
+                self.store.set_provider("angel-options", "market", "UNAVAILABLE", "login failed: %s" % e, None, clock.iso(self.now()))
+                return None
+            if self._angel is None or self._angel.client is not c:
+                self._angel = opt.AngelOptions(c)
+            return self._angel
         today = self.now().date()
         if self._angel is not None and self._angel_day != today:
             self._angel = None          # Angel's session ends at midnight: log in again each day
@@ -265,7 +274,15 @@ class App:
 
     def run_monitor(self, now):
         views = trades.monitor(self.store, self.market, self.settings, now)
-        return {"trades": len(views), "alerts": self.store.one("SELECT COUNT(*) n FROM alerts")["n"]}
+        out = {"trades": len(views), "alerts": self.store.one("SELECT COUNT(*) n FROM alerts")["n"]}
+        if hasattr(self.market, "check_health"):        # the Angel feed: is it keeping up with the clock?
+            try:
+                h = self.market.check_health(now)
+            except Exception as e:                       # a health check must never break the monitor
+                h = {"status": "UNAVAILABLE", "detail": "feed health check failed: %s" % type(e).__name__, "as_of": None}
+            self.store.set_provider("feed", "market", h["status"], h["detail"], clock.iso(h["as_of"]) if h.get("as_of") else None, clock.iso(now))
+            out["feed"] = h["status"]
+        return out
 
     def refresh_candidates(self, now):
         s, cfg = self.settings, self.cfg()
@@ -330,8 +347,13 @@ class App:
         if self.settings.demo:
             banners.append("DEMO MODE: recorded fixtures replayed at a fixed demo clock (%s IST). None of this is live or current." % self.settings.demo_now)
         else:
-            banners.append("Prices come from Yahoo Finance's unofficial feed: DELAYED at best, never real-time. No licensed real-time feed is configured."
-                           if self.settings.market_provider != "licensed" else "A licensed provider is selected but no adapter is installed: prices are UNAVAILABLE.")
+            mp = self.settings.market_provider
+            banners.append("A licensed provider is selected but no adapter is installed: prices are UNAVAILABLE." if mp == "licensed" else
+                           "Prices come from Angel One's candle API, labelled DELAYED unless the feed-health check passes. %s" % (
+                               "LIVE needs it: you declared this feed real-time, and the check must see fresh exchange times while the market is open."
+                               if self.market.kind == "realtime" else
+                               "Not declared real-time (DT_ANGEL_REALTIME=1 does that, and the health check must still pass).") if mp == "angel" else
+                           "Prices come from Yahoo Finance's unofficial feed: DELAYED at best, never real-time. No licensed real-time feed is configured.")
         if self.claude_mode():
             banners.append("CLAUDE SESSION MODE: news analysis is written by Claude in your VS Code session (tell it 'jago' to wake it). Items show waiting until then. Nothing is sent to any AI API.")
         if market["day"]["status"] == "unknown":

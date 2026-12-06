@@ -1,20 +1,24 @@
 """FastAPI app. Read endpoints plus a few CSRF-protected state changes. There is no route that touches a broker."""
+import asyncio
 import hmac
+import re
 import secrets
 import time
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 import os
 
 from . import aischema, config, newsflow, trades
+from . import live as live_mod
 from .clock import iso
 from .services import App
 
 JOBS = ("option_picks", "option_marks", "discovery", "daily_scan", "orb_scan", "news", "monitor", "candidates")
+SYMBOL = re.compile(r"^[A-Z0-9&\-]{1,20}$")
 
 
 def create_app(app_obj=None):
@@ -23,6 +27,7 @@ def create_app(app_obj=None):
     api = FastAPI(title="Day-trader decision support", docs_url=None, redoc_url=None, openapi_url=None)
     token = secrets.token_urlsafe(32)
     last_run = {}
+    feed = live_mod.LiveFeed(core)
 
     api.add_middleware(CORSMiddleware, allow_origins=list(s.allowed_origins), allow_credentials=False,
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-CSRF-Token"])
@@ -54,6 +59,37 @@ def create_app(app_obj=None):
     @api.get("/api/dashboard")
     def dashboard():
         return core.dashboard()
+
+    @api.get("/api/live")
+    def live_now():
+        return feed.snapshot()
+
+    @api.get("/api/stream")
+    async def live_stream(request: Request, limit: int = 0):
+        """Server-Sent Events: one `live` event per tick (3 s while open with quotes, 30 s otherwise). limit is for tests."""
+        async def gen():
+            sent = 0
+            while True:
+                snap = await asyncio.to_thread(feed.snapshot)
+                yield live_mod.sse(snap)
+                sent += 1
+                if limit and sent >= min(limit, 5):
+                    return
+                waited = 0.0
+                while waited < snap["interval_s"]:
+                    if await request.is_disconnected():
+                        return
+                    await asyncio.sleep(0.5)
+                    waited += 0.5
+        return StreamingResponse(gen(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @api.get("/api/chart/{symbol}")
+    def chart(symbol: str):
+        sym = symbol.upper().strip()
+        if not SYMBOL.match(sym):
+            raise HTTPException(422, "not an NSE symbol")
+        return live_mod.chart_view(core, sym)
 
     @api.get("/api/news/{item_id}")
     def news_item(item_id: int):

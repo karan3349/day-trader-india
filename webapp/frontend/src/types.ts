@@ -65,7 +65,7 @@ export interface Dashboard {
   option_forward: OptionForward;
   mode: "demo" | "real"; now_ist: string; banners: string[]; disclaimer: string; watchlist: string[];
   market: { phase: string; now_ist: string; day: { status: string; reason: string } };
-  settings: { or_minutes: number; max_data_age_min: number; ai_configured: boolean; ai_provider: string };
+  settings: { or_minutes: number; max_data_age_min: number; market_provider: string; ai_configured: boolean; ai_provider: string };
   providers: Provider[];
   scans: { daily: ScanRun | null; orb: ScanRun | null };
   scan_hits: { daily: Record<string, unknown>[]; orb: Record<string, unknown>[] };

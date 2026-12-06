@@ -26,7 +26,15 @@ SPREAD_MAX_PCT = 5.0        # (ask - bid) / mid, a default
 MIN_OI = 500                # contracts, a default
 MIN_VOLUME = 20             # contracts today, a default
 QUOTE_MAX_AGE_MIN = 5       # an exchange timestamp older than this is not treated as live
-PACE = 0.6
+PACE = 1.1                  # Angel's Market Data page: 1 request per second, up to 50 symbols per request
+
+
+def failed(resp):
+    """True if an Angel reply says it failed. Angel's docs show a failed reply with status as the TEXT "false"
+    (not a boolean), and one reply shape uses success/errorCode, so all of these count as a failure."""
+    if not isinstance(resp, dict):
+        return False
+    return resp.get("status") in (False, "false", "False") or resp.get("success") in (False, "false", "False")
 MASTER = os.path.join(legacy.ROOT, "trader", "scripmaster.json")
 CONTRACT = re.compile(r"^(?P<name>[A-Z&\-]+?)(?P<dd>\d{2})(?P<mon>[A-Z]{3})(?P<yy>\d{2})(?P<strike>\d+(?:\.\d+)?)(?P<cp>CE|PE)$")
 
@@ -220,8 +228,8 @@ class AngelOptions:
             resp = fn(*a)
         except Exception as e:      # SDK and network errors; the message is scrubbed of anything token-like
             raise OptionsError("Angel call failed: %s" % re.sub(r"[A-Za-z0-9_\-]{24,}", "***", str(e))[:160])
-        if isinstance(resp, dict) and resp.get("status") is False:
-            raise OptionsError("Angel said: %s" % str(resp.get("message") or resp.get("errorcode") or "no reason")[:120])
+        if failed(resp):
+            raise OptionsError("Angel said: %s" % str(resp.get("message") or resp.get("errorcode") or resp.get("errorCode") or "no reason")[:120])
         return resp
 
     def quotes(self, tokens):

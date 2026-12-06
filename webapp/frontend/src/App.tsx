@@ -13,11 +13,14 @@ import Overview from "./views/Overview";
 import Scans from "./views/Scans";
 import System from "./views/System";
 import Trades from "./views/Trades";
+import Live, { Ticker } from "./views/Live";
+import { useLive } from "./live";
 
 // Every string from the backend is rendered as a React text node, which escapes it.
 // No raw-HTML injection API is used anywhere in this app.
 
 const TABS = [
+  { id: "live", label: "Live desk", icon: "⚡" },
   { id: "overview", label: "Overview", icon: "◎" },
   { id: "candidates", label: "Ideas", icon: "✔" },
   { id: "discovery", label: "Discovery", icon: "🔭" },
@@ -35,7 +38,7 @@ const store = {
 
 function parseHash(): { tab: TabId; tour: number | null; noTour: boolean; news: number | null; lang: Lang | null; theme: "light" | "dark" | null } {
   const [path, q] = window.location.hash.replace(/^#\/?/, "").split("?");
-  const tab = (TABS.find((t) => t.id === path)?.id ?? "overview") as TabId;
+  const tab = (TABS.find((t) => t.id === path)?.id ?? "live") as TabId;
   const n = new URLSearchParams(q ?? "").get("tour");
   const tour = n !== null && /^\d+$/.test(n) && Number(n) < TOUR.length ? Number(n) : null;
   const nid = new URLSearchParams(q ?? "").get("news");
@@ -53,12 +56,14 @@ export default function App() {
   const [tab, setTab] = useState<TabId>(init.tab);
   const [lang, setLang] = useState<Lang>(init.lang ?? (store.get("dt_lang") === "gu" ? "gu" : "en"));
   const [theme, setTheme] = useState<"light" | "dark">(
-    init.theme ?? (store.get("dt_theme") as "light" | "dark" | null) ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    init.theme ?? (store.get("dt_theme") as "light" | "dark" | null) ?? "dark");
   const [tour, setTour] = useState<number | null>(init.tour);
   const [selNews, setSelNews] = useState<number | null>(init.news);
   const [toasts, setToasts] = useState<{ id: number; ok: boolean; text: string }[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [updated, setUpdated] = useState("");
+  const live = useLive();
+  const streamLost = !live.connected || (live.snap != null && live.receivedAt > 0 && Date.now() - live.receivedAt > (live.snap.interval_s * 3 + 5) * 1000);
 
   useEffect(() => { document.documentElement.dataset.theme = theme; store.set("dt_theme", theme); }, [theme]);
   useEffect(() => { store.set("dt_lang", lang); }, [lang]);
@@ -88,7 +93,7 @@ export default function App() {
   }, [d !== null]);
 
   const goTab = useCallback((t: string) => {
-    const id = (TABS.find((x) => x.id === t)?.id ?? "overview") as TabId;
+    const id = (TABS.find((x) => x.id === t)?.id ?? "live") as TabId;
     setTab(id);
     window.history.replaceState(null, "", "#/" + id);
     window.scrollTo({ top: 0 });
@@ -131,6 +136,7 @@ export default function App() {
 
   const props: ViewProps = { d, lang, go: goTab, run, busy, selNews, setSelNews, toast, refresh };
   const view = {
+    live: <Live {...props} live={live} theme={theme} />,
     overview: <Overview {...props} />, candidates: <Candidates {...props} />, discovery: <Discovery {...props} />, scans: <Scans {...props} />,
     news: <News {...props} />, trades: <Trades {...props} />, system: <System {...props} />,
   }[tab];
@@ -153,6 +159,8 @@ export default function App() {
         </div>
       </header>
 
+      <Ticker snap={live.snap} lost={streamLost} />
+
       <nav className="nav" aria-label="Sections">
         {TABS.map((t) => (
           <button key={t.id} className={"nav-item" + (tab === t.id ? " on" : "")} aria-current={tab === t.id ? "page" : undefined} onClick={() => goTab(t.id)}>
@@ -163,7 +171,7 @@ export default function App() {
         ))}
       </nav>
 
-      <main id="content" className={"content" + (tour !== null && TOUR[tour].tab === tab ? " tour-focus" : "")}>
+      <main id="content" className={"content" + (tab === "live" ? " wide" : "") + (tour !== null && TOUR[tour].tab === tab ? " tour-focus" : "")}>
         {err && <p className="callout tone-warn" role="alert">⚠ Cannot reach the backend now ({err}). Showing the last data received.</p>}
         {view}
         <footer className="foot">

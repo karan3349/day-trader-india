@@ -4,3 +4,7 @@ webapp/data/
 webapp/frontend/node_modules/
 webapp/frontend/dist/
 __pycache__/
+webapp/backend/logs/
+webapp/research/logs/
+trader/scripmaster.json
+*.mp4

@@ -5,8 +5,8 @@ import type { Status } from "./types";
 
 export type Tone = "ok" | "info" | "warn" | "bad" | "muted";
 
-const GLYPH: Record<string, string> = { LIVE: "●", DELAYED: "◐", STALE: "▲", DEMO: "◆", UNAVAILABLE: "✕", OK: "✓", PARTIAL: "◑", OFF: "–" };
-const STATUS_TONE: Record<string, Tone> = { LIVE: "ok", OK: "ok", DELAYED: "warn", PARTIAL: "warn", STALE: "bad", UNAVAILABLE: "bad", DEMO: "info", OFF: "muted" };
+const GLYPH: Record<string, string> = { LIVE: "●", DELAYED: "◐", STALE: "▲", DEMO: "◆", UNAVAILABLE: "✕", OK: "✓", PARTIAL: "◑", OFF: "–", CLOSED: "–", UNVERIFIED: "?" };
+const STATUS_TONE: Record<string, Tone> = { LIVE: "ok", OK: "ok", DELAYED: "warn", PARTIAL: "warn", STALE: "bad", UNAVAILABLE: "bad", DEMO: "info", OFF: "muted", CLOSED: "muted", UNVERIFIED: "warn" };
 
 /** A data-freshness badge: always an icon AND a word, so colour is never the only signal. */
 export function Badge({ status }: { status: Status | string }) {

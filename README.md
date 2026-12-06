@@ -114,7 +114,8 @@ Copy `webapp/.env.example` to `webapp/.env`. Names only; put your own values the
 | --- | --- |
 | `AI_PROVIDER` | `none` (default), `anthropic` or `openai_compatible` |
 | `AI_MODEL`, `AI_API_KEY`, `AI_BASE_URL` | model, key (server side only, never sent to the UI or logged), endpoint for `openai_compatible` |
-| `MARKET_PROVIDER` | `yahoo` (default, unofficial and delayed) or `licensed` (needs an adapter you write) |
+| `MARKET_PROVIDER` | `yahoo` (default, unofficial and delayed), `angel` (Angel One historical candles, needs the four `ANGEL_*` names and `trader/scripmaster.json`) or `licensed` (needs an adapter you write) |
+| `DT_ANGEL_REALTIME` | `1` to label Angel candles LIVE. Leave it off until you have checked on a trading day that the newest candle keeps up with the clock; until then they show DELAYED |
 | `LICENSED_FEED_API_KEY` | read by your own licensed-feed adapter |
 | `DT_NSE_ANNOUNCEMENTS` | `1` to opt in to NSE corporate announcements (an undocumented endpoint; off by default) |
 | `DT_WATCHLIST` | NSE symbols to watch; otherwise `trader/watchlist.json`, then the first 50 of `trader/universe.txt` |

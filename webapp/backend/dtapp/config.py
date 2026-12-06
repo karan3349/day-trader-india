@@ -28,7 +28,8 @@ class Settings:
     news_max_age_hours: int = 24
     watchlist: tuple = ()
     trader_config: str = "trader/config.json"
-    market_provider: str = "yahoo"   # yahoo (delayed, unofficial) | licensed (needs an adapter)
+    market_provider: str = "yahoo"   # yahoo (delayed, unofficial) | angel (Angel One candles) | licensed (needs an adapter)
+    angel_realtime: bool = False      # DT_ANGEL_REALTIME=1 only after you verified the candles keep up with the clock
     ai_provider: str = "none"        # none | anthropic | openai_compatible
     ai_model: str = ""
     ai_base_url: str = ""
@@ -69,6 +70,7 @@ def load():
         min_price=float(os.environ.get("DT_MIN_PRICE", "50")),
         min_volume=_int("DT_MIN_VOLUME", 500000),
         nse_announcements=os.environ.get("DT_NSE_ANNOUNCEMENTS", "").lower() in TRUE,
+        angel_realtime=os.environ.get("DT_ANGEL_REALTIME", "").lower() in TRUE,
     )
     if s.ai_provider in ("", "none"):   # a key, model and Anthropic-style variables mean an Anthropic-compatible endpoint
         s.ai_provider = "anthropic" if (s.ai_api_key and s.ai_model and os.environ.get("ANTHROPIC_AUTH_TOKEN")) else "none"

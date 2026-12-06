@@ -3,12 +3,14 @@ import { ago, when } from "../format";
 import type { ViewProps } from "./common";
 
 const MEANING: [string, string][] = [
-  ["LIVE", "A real-time feed. Nothing here is LIVE unless you connect a licensed provider."],
+  ["LIVE", "A real-time feed. Yahoo is never LIVE. Angel One shows LIVE only if you declared it real-time and its exchange timestamps are fresh right now."],
   ["DELAYED", "Fresh enough for the strategy but late. Yahoo is always at best DELAYED, never real-time."],
   ["STALE", "Too old to use. The desk will not build an idea from it."],
   ["DEMO", "Sample data for practice. Not the real market."],
   ["UNAVAILABLE", "The source failed. You see 'feed unavailable', never a quiet empty list."],
   ["PARTIAL", "Some of it worked and some failed."],
+  ["UNVERIFIED", "The feed's exchange time disagrees with this PC's clock (time zone or clock problem), so freshness cannot be trusted."],
+  ["CLOSED", "The market is not open, so the feed is not being judged."],
 ];
 
 export default function System({ d, lang }: ViewProps) {
@@ -40,7 +42,7 @@ export default function System({ d, lang }: ViewProps) {
           <h3>How this desk is set up</h3>
           <ul className="plain-list">
             <li>Mode: <b>{d.mode === "demo" ? "DEMO (sample data)" : "real data"}</b></li>
-            <li>Prices: Yahoo Finance (unofficial, delayed). Data older than {d.settings.max_data_age_min} minutes counts as STALE.</li>
+            <li>Prices: {d.settings.market_provider === "angel" ? "Angel One candles (see the feed card above for freshness)" : "Yahoo Finance (unofficial, delayed)"}. Data older than {d.settings.max_data_age_min} minutes counts as STALE.</li>
             <li>News analysis: <b>{ai === "claude_session" ? "Claude in your VS Code session (nothing sent to any AI service)" : d.settings.ai_configured ? ai + " (API)" : "not configured"}</b></li>
             <li>Opening range: {d.settings.or_minutes} minutes</li>
             <li>Orders: <Pill tone="ok" icon="🛡">this app never places, changes or cancels an order</Pill></li>
