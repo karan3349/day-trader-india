@@ -1,0 +1,41 @@
+TRACK RECORD (replayed on 5-minute bars, filled at the planned price)
+
+2026-11-17  #1 SAILIFE     09:35  entry 1803.10 stop 1771.10 target 1867.10  stop   R -1.00  [pick]
+2026-11-17  #2 JWL         09:35  entry 207.89 stop 203.80 target 216.05  stop   R -1.00
+2026-11-17  #3 BELRISE     09:35  entry 239.76 stop 235.50 target 248.25  stop   R -1.00
+2026-11-18  #1 GAIL        09:35  entry 190.80 stop 188.55 target 195.30  eod    R -0.36
+2026-11-18  #2 HONASA      09:35  entry 534.05 stop 525.00 target 552.15  stop   R -1.00
+2026-11-18  #3 J&KBANK     09:35  entry 140.50 stop 139.25 target 143.00  stop   R -1.00
+2026-11-23  #1 ITCHOTELS   09:40  entry 186.89 stop 185.35 target 189.95  stop   R -1.00
+2026-11-23  #2 MEESHO      09:50  entry 264.75 stop 262.00 target 270.25  stop   R -1.00
+2026-11-23  #3 PWL         10:00  entry 139.25 stop 137.30 target 143.15  stop   R -1.00
+2026-11-25  #1 DABUR       09:40  entry 412.00 stop 405.95 target 424.10  target R +2.00
+2026-11-25  #2 WELSPUNLIV  10:15  entry 277.59 stop 273.60 target 285.55  stop   R -1.00
+2026-11-25  #3 HDFCLIFE    09:35  entry 599.50 stop 593.55 target 611.40  stop   R -1.00
+2026-11-27  #1 ACE         09:55  entry 1322.15 stop 1300.65 target 1365.15  eod    R +0.17  [pick]
+2026-11-27  #2 BSE         09:35  entry 4063.50 stop 4009.10 target 4172.30  stop   R -1.00
+2026-11-27  #3 NCC         09:35  entry 131.85 stop 129.35 target 136.85  stop   R -1.00
+2026-12-01  #1 ABDL        09:50  entry 878.50 stop 866.20 target 903.10  stop   R -1.00
+2026-12-01  #2 WOCKPHARMA  09:35  entry 2416.80 stop 2359.85 target 2530.70  eod    R +0.41
+2026-12-01  #3 KALYANKJIL  09:35  entry 681.45 stop 668.00 target 708.35  eod    R +1.67
+2026-12-02  #1 AXISBANK    09:40  entry 1407.50 stop 1402.10 target 1418.30  stop   R -1.00
+2026-12-02  #2 ITCHOTELS   09:35  entry 200.90 stop 197.90 target 206.90  stop   R -1.00
+2026-12-03  #1 HONASA      09:40  entry 547.05 stop 541.20 target 558.75  eod    R +0.16
+2026-12-03  #2 MAXHEALTH   09:40  entry 1077.40 stop 1060.45 target 1111.30  eod    R +1.69
+2026-12-03  #3 CMPDI       10:50  entry 205.13 stop 199.95 target 215.45  target R +1.99
+2026-12-07  #1 RBLBANK     09:35  entry 422.50 stop 414.00 target 439.50  eod    R -0.68
+2026-12-07  #2 MEESHO      09:45  entry 274.60 stop 269.05 target 285.70  stop   R -1.00
+2026-12-07  #3 BANKINDIA   09:35  entry 171.90 stop 169.05 target 177.60  eod    R +1.12
+2026-12-08  #1 LAURUSLABS  09:35  entry 2761.10 stop 2738.35 target 2806.60  stop   R -1.00  [pick]
+2026-12-08  #2 BANKINDIA   09:35  entry 182.51 stop 178.60 target 190.30  stop   R -1.00
+2026-12-08  #3 ANTHEM      09:45  entry 1031.90 stop 1018.45 target 1058.80  stop   R -1.00
+2026-12-16  #1 ATHERENERG  09:35  entry 2083.50 stop 2061.20 target 2128.10  stop   R -1.00
+2026-12-16  #2 PARADEEP    09:55  entry 152.50 stop 148.35 target 160.80  eod    R -0.15
+2026-12-16  #3 URBANCO     09:50  entry 195.87 stop 193.75 target 200.10  stop   R -1.00
+
+All plans                  n=32  win  8 ( 25%)  target 2  stop 21  other 9  avg R -0.41  total R -13.0
+Daily #1 (best by history) n=11  win  3 ( 27%)  target 1  stop 6  other 4  avg R -0.43  total R -4.7
+Ideas I flagged            n=3   win  1 ( 33%)  target 0  stop 2  other 1  avg R -0.61  total R -1.8
+
+Fills are assumed at the planned price (real fills are later and worse). A short sample proves nothing.
+Not financial advice.

@@ -73,6 +73,7 @@ python3 trader-risk/check.py                                  # PASS / BLOCK per
 python3 trader-broker/ticket.py show                          # the tickets, READY or not
 python3 trader-alerts/alerts.py clock                         # is NSE open?
 python3 trader-dashboard/morning.py                           # the whole morning routine, one summary (waits for 9:35 IST)
+python3 trader-dashboard/track_record.py                    # replay every logged plan: win rate, average R (morning.py logs them)
 python3 trader-dashboard/dashboard.py --demo                  # http://127.0.0.1:8765
 python3 trader-dashboard/angel_portfolio.py                   # read-only portfolio from Angel One
 python3 -m unittest discover -s tests -q

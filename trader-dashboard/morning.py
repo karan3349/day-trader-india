@@ -176,6 +176,12 @@ def main():
     else:
         plans = [plan_one(sym) for sym, _, _ in cands[:max(1, args.top)]]
         plans.sort(key=lambda p: -p["avg_r"])
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import track_record
+            track_record.record_plans(plans, now_ist().strftime("%Y-%m-%d"))
+        except Exception as exc:
+            say("(could not add today's plans to trader/journal.json: %s)" % exc)
         say("\nTRADE PLANS (ranked by the Time Machine's historical average R for this rule)")
         for p in plans:
             say("\n  %s" % p["symbol"])

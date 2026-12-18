@@ -1,23 +1,23 @@
 {
-  "as_of": "2026-11-27T06:39:45Z",
+  "as_of": "2026-12-18T04:22:24Z",
   "source": "yahoo",
   "note": "Delayed quotes for alerts and sizing checks. Your broker's price is the one that fills. detail.fetched is when each price was read.",
   "prices": {
-    "SBIN": 1127.5,
-    "ICICIBANK": 1596.8
+    "SBIN": 1077.0,
+    "ICICIBANK": 1647.6
   },
   "detail": {
     "SBIN": {
-      "prev_close": 1136.65,
-      "time": "2026-11-27T06:39:43Z",
+      "prev_close": 1082.8,
+      "time": "2026-12-18T04:22:19Z",
       "source": "yahoo",
-      "fetched": "2026-11-27T06:39:45Z"
+      "fetched": "2026-12-18T04:22:24Z"
     },
     "ICICIBANK": {
-      "prev_close": 1611.0,
-      "time": "2026-11-27T06:39:45Z",
+      "prev_close": 1659.5,
+      "time": "2026-12-18T04:22:24Z",
       "source": "yahoo",
-      "fetched": "2026-11-27T06:39:45Z"
+      "fetched": "2026-12-18T04:22:24Z"
     }
   }
 }
